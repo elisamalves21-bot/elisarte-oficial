@@ -10,7 +10,7 @@ import {
   Palette,
   Sparkles,
 } from 'lucide-react';
-import { BOOK_EXAMPLES_SHOWCASE, BOOK_PACKS } from '@/lib/catalog';
+import { BOOK_EXAMPLES_SHOWCASE, BOOK_PACKS, FEATURED_SAMPLE_BOOKS } from '@/lib/catalog';
 
 export default function HomePage() {
   return (
@@ -134,15 +134,15 @@ export default function HomePage() {
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#D62872] px-5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#B31D5D]"
               >
                 <BookHeart className="h-3.5 w-3.5" aria-hidden="true" />
-                Folhear Livro Modelo (16 págs)
+                Livro Aquarela (16 págs)
               </a>
-              <Link
-                href="/livros"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D62872] bg-white px-5 text-xs font-semibold text-[#D62872] transition-colors hover:bg-[#D62872] hover:text-white"
+              <a
+                href="/livros/primeiro-dia-asafe.html"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#7C3AED] bg-white px-5 text-xs font-semibold text-[#7C3AED] transition-colors hover:bg-[#7C3AED] hover:text-white"
               >
-                Personalizar nomes
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+                <BookHeart className="h-3.5 w-3.5" aria-hidden="true" />
+                Livro Stop Motion (16 págs)
+              </a>
             </div>
           </div>
 
@@ -186,10 +186,42 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          {/* 2 Livros Modelos Completos para Folhear */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {FEATURED_SAMPLE_BOOKS.map((book) => (
+              <a
+                key={book.id}
+                href={book.href}
+                className="group flex flex-col gap-4 rounded-3xl border border-[#E5D7F4] bg-[#FAF7FE] p-4 shadow-xs transition-all hover:border-[#D62872] hover:bg-white hover:shadow-md sm:flex-row sm:items-center"
+              >
+                <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-2xl border border-[#E5D7F4] bg-white sm:h-32 sm:w-32">
+                  <Image
+                    src={book.coverImage}
+                    alt={book.title}
+                    fill
+                    sizes="160px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex-1 space-y-1.5">
+                  <span className="inline-block rounded-full bg-[#FCE4F0] px-3 py-0.5 text-[11px] font-bold text-[#B31D5D]">
+                    {book.styleBadge}
+                  </span>
+                  <h3 className="font-serif text-lg font-bold text-[#2D1247] group-hover:text-[#D62872]">
+                    {book.title}
+                  </h3>
+                  <p className="text-xs text-[#513B69]">{book.subtitle}</p>
+                  <p className="text-[11px] text-[#7C6596]">{book.themeNote}</p>
+                  <span className="inline-flex items-center gap-1 pt-1 text-xs font-bold text-[#D62872]">
+                    📖 Folhear livro completo agora
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
-
-      {/* Packs de Livros Ilustrados */}
       <section id="packs-livros" className="scroll-mt-20 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-10 max-w-2xl">

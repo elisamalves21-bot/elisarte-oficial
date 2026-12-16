@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Sparkles } from 'lucide-react';
 import { InteractiveBookPreview } from '@/components/books/interactive-book-preview';
-import { BOOK_PACKS } from '@/lib/catalog';
+import { BOOK_PACKS, FEATURED_SAMPLE_BOOKS } from '@/lib/catalog';
 
 export const metadata: Metadata = {
   title: 'Livros Infantis Personalizados & Packs | ElisArte',
@@ -23,17 +23,41 @@ export default function BooksPage() {
           Livros Infantis Personalizados com olhar pedagógico
         </h1>
         <p className="text-base leading-relaxed text-[#513B69]">
-          Conheça o nosso modelo oficial de <strong className="text-[#2D1247]">16 páginas</strong>{' '}
-          (história corrida, dedicatória lúdica com desenhos infantis, espaço para foto de lembrança
-          e 2 bônus para colorir) — feito a partir das fotos reais da sua família e do seu pet!
+          Conheça nossos <strong className="text-[#2D1247]">2 modelos oficiais de 16 páginas</strong>{' '}
+          em <strong className="text-[#2D1247]">Aquarela Clássica</strong> ou{' '}
+          <strong className="text-[#2D1247]">Stop Motion (Massinha)</strong> — com história corrida,
+          dedicatória em giz de cera, espaço para foto de lembrança e 2 bônus para colorir!
         </p>
-        <div className="pt-2">
-          <a
-            href="/livros/primeiro-aninho-luiza.html"
-            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#D62872] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B31D5D]"
-          >
-            📖 Folhear Livro Modelo Completo — O Primeiro Aninho da Luiza (16 págs)
-          </a>
+        <div className="grid grid-cols-1 gap-4 pt-3 md:grid-cols-2">
+          {FEATURED_SAMPLE_BOOKS.map((book) => (
+            <a
+              key={book.id}
+              href={book.href}
+              className="group flex items-center gap-4 rounded-2xl border border-[#E5D7F4] bg-white p-3.5 shadow-xs transition-all hover:border-[#D62872] hover:shadow-md"
+            >
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E5D7F4]">
+                <Image
+                  src={book.coverImage}
+                  alt={book.title}
+                  fill
+                  sizes="96px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="space-y-1">
+                <span className="inline-block rounded-full bg-[#FCE4F0] px-2.5 py-0.5 text-[10.5px] font-bold text-[#B31D5D]">
+                  {book.styleBadge}
+                </span>
+                <h2 className="font-serif text-base font-bold text-[#2D1247] group-hover:text-[#D62872]">
+                  {book.title}
+                </h2>
+                <p className="text-xs text-[#7C6596]">{book.subtitle}</p>
+                <span className="inline-block text-xs font-bold text-[#D62872]">
+                  📖 Folhear livro completo →
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
 

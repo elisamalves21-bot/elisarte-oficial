@@ -73,33 +73,64 @@ export interface BookExampleShowcase {
   isColoring?: boolean;
 }
 
+export interface FeaturedSampleBook {
+  id: string;
+  styleBadge: string;
+  title: string;
+  subtitle: string;
+  coverImage: string;
+  href: string;
+  themeNote: string;
+}
+
+export const FEATURED_SAMPLE_BOOKS: FeaturedSampleBook[] = [
+  {
+    id: 'luiza-1-aninho',
+    styleBadge: 'Estilo Aquarela Clássica',
+    title: 'O Primeiro Aninho da Luiza',
+    subtitle: 'Com Henry, Papai, Mamãe e Zizu • 16 páginas',
+    coverImage: '/images/livros/luiza-1-aninho/01-capa-trio.jpg',
+    href: '/livros/primeiro-aninho-luiza.html',
+    themeNote: 'Família, chegada de irmãos, 1º aninho e amor pelos pets',
+  },
+  {
+    id: 'asafe-primeiro-dia',
+    styleBadge: 'Estilo Stop Motion (Massinha)',
+    title: 'O Primeiro Dia de Aula de Asafe',
+    subtitle: 'Com Maria Alice, Pietro e a Querida Professora • 16 páginas',
+    coverImage: '/images/livros/asafe-primeiro-dia/01-capa-escolinha.jpg',
+    href: '/livros/primeiro-dia-asafe.html',
+    themeNote: 'Adaptação escolar, coragem entre irmãos e novas amizades',
+  },
+];
+
 export const BOOK_EXAMPLES_SHOWCASE: BookExampleShowcase[] = [
   {
-    id: 'ex-capa',
-    tag: 'Capa Real ElisArte',
-    title: 'Ilustração Criada a Partir das Fotos',
-    caption: 'Transformamos as fotos da sua família e do seu pet em desenhos encantadores no estilo livro infantil em aquarela.',
+    id: 'ex-capa-aquarela',
+    tag: 'Estilo Aquarela',
+    title: 'Capa Criada a Partir das Fotos',
+    caption: 'Transformamos as fotos da sua família e do seu pet em ilustrações suaves de livro infantil clássico.',
     image: '/images/livros/luiza-1-aninho/01-capa-trio.jpg',
   },
   {
-    id: 'ex-nuvens',
-    tag: 'História Corrida',
-    title: 'Narrativa Emocionante e Fluida',
-    caption: 'Escrita com olhar pedagógico, envolvendo pais, irmãos e pets em uma história contínua cheia de sentimento.',
-    image: '/images/livros/luiza-1-aninho/02-henry-zizu-nuvens.jpg',
+    id: 'ex-stop-motion-capa',
+    tag: 'Estilo Stop Motion',
+    title: 'Cenas em Massinha Artesanal',
+    caption: 'Textura encantadora de bonequinhos feitos à mão, perfeita para histórias de escola, coragem e descobertas.',
+    image: '/images/livros/asafe-primeiro-dia/02-portao-coragem.jpg',
   },
   {
     id: 'ex-brincadeira',
-    tag: 'Cenas Ilustradas',
-    title: 'Cada Página com a Mesma Identidade',
-    caption: 'Dedicatória com desenhos infantis em giz de cera, cenas cheias de alegria e espaço para colar foto de lembrança.',
-    image: '/images/livros/luiza-1-aninho/04-trio-bolinhas-sabao.jpg',
+    tag: 'História Corrida',
+    title: 'Narrativa Cheia de Sentimento',
+    caption: 'Escrita com olhar pedagógico envolvendo família, irmãos, professores e pets — com dedicatória em giz de cera.',
+    image: '/images/livros/asafe-primeiro-dia/04-parquinho-pietro.jpg',
   },
   {
     id: 'ex-festa',
     tag: 'Edição 16 Páginas',
     title: 'Pronto para Folhear, Imprimir e Colorir',
-    caption: 'Formato livro aberto (16 páginas padrão gráfica) + 2 páginas bônus exclusivas para as crianças colorirem!',
+    caption: 'Formato livro aberto (16 páginas padrão gráfica), espaço para foto de lembrança e 2 bônus para colorir!',
     image: '/images/livros/luiza-1-aninho/05-festa-1-aninho.jpg',
   },
 ];
