@@ -83,12 +83,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Ilustração Principal: "Era uma vez..." */}
-          <div className="relative">
+          {/* Vitrine Principal com as Nossas Artes Reais (Aquarela + Stop Motion) */}
+          <div className="relative space-y-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-[#E5D7F4] bg-white shadow-xl">
               <Image
-                src="/images/livros/hero-era-uma-vez.jpg"
-                alt="Ilustração em aquarela de uma criança deitada com carinho sobre seu pet, olhando para nuvens sonhadoras no céu dourado"
+                src="/images/livros/luiza-1-aninho/02-henry-zizu-nuvens.jpg"
+                alt="Arte real ElisArte em aquarela: menino deitado na grama ao lado de seu cachorrinho olhando para as nuvens"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -102,10 +102,59 @@ export default function HomePage() {
                   Cada infância merece virar um livro inesquecível
                 </p>
                 <p className="mt-0.5 text-xs text-[#7C6596]">
-                  Personalizamos o texto, a dedicatória e as ilustrações com a carinha da criança e
-                  do seu pet.
+                  Criamos no estilo Aquarela Clássica ou Stop Motion (Massinha) a partir das fotos
+                  da sua família e do seu pet.
                 </p>
               </div>
+            </div>
+
+            {/* Miniaturas das nossas artes reais (Stop Motion + Aquarela) */}
+            <div className="grid grid-cols-3 gap-3">
+              <a
+                href="/livros/primeiro-dia-asafe.html"
+                className="group relative aspect-square overflow-hidden rounded-2xl border-2 border-[#E5D7F4] bg-white shadow-xs transition-all hover:border-[#D62872]"
+              >
+                <Image
+                  src="/images/livros/asafe-primeiro-dia/01-capa-escolinha.jpg"
+                  alt="Arte real Stop Motion ElisArte — O Primeiro Dia de Aula de Asafe"
+                  fill
+                  sizes="180px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-bold text-[#2D1247]">
+                  Stop Motion
+                </span>
+              </a>
+              <a
+                href="/livros/primeiro-aninho-luiza.html"
+                className="group relative aspect-square overflow-hidden rounded-2xl border-2 border-[#E5D7F4] bg-white shadow-xs transition-all hover:border-[#D62872]"
+              >
+                <Image
+                  src="/images/livros/luiza-1-aninho/01-capa-trio.jpg"
+                  alt="Arte real Aquarela ElisArte — O Primeiro Aninho da Luiza"
+                  fill
+                  sizes="180px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-bold text-[#2D1247]">
+                  Aquarela
+                </span>
+              </a>
+              <a
+                href="/livros/primeiro-dia-asafe.html"
+                className="group relative aspect-square overflow-hidden rounded-2xl border-2 border-[#E5D7F4] bg-white shadow-xs transition-all hover:border-[#D62872]"
+              >
+                <Image
+                  src="/images/livros/asafe-primeiro-dia/04-parquinho-pietro.jpg"
+                  alt="Arte real Stop Motion ElisArte — Brincando no Parquinho"
+                  fill
+                  sizes="180px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-white/92 px-2 py-0.5 text-[10px] font-bold text-[#2D1247]">
+                  16 páginas
+                </span>
+              </a>
             </div>
           </div>
         </div>
