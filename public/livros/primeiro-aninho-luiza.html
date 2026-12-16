@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Primeiro Aninho da Luiza — Com Henry, Papai, Mamãe e Zizu | ElisArte</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #F3ECFA;
+      --paper: #FFFDF9;
+      --plum: #2D1247;
+      --body: #4A3461;
+      --magenta: #D62872;
+      --violet: #7C3AED;
+      --gold: #D49B27;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #F8F3FD 0%, #E7DAF5 100%);
+      color: var(--body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(45, 18, 71, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid rgba(242, 196, 90, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #F2C45A;
+      object-fit: cover;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: #D62872;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(214, 40, 114, 0.35);
+    }
+    .btn-primary:hover { background: #B31D5D; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8F3FD;
+      border: 1px solid rgba(242, 196, 90, 0.5);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 16px 40px;
+      gap: 18px;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-btn {
+      background: #fff;
+      color: var(--plum);
+      border: 1.5px solid #D8C4F0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(45, 18, 71, 0.08);
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--magenta);
+      color: var(--magenta);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .spread-indicator {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--plum);
+      background: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #E2D1F4;
+    }
+
+    .book-viewport {
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    .spread {
+      display: none;
+      width: 100%;
+      aspect-ratio: 2 / 1.15;
+      background: var(--paper);
+      border-radius: 20px;
+      box-shadow:
+        0 26px 60px rgba(45, 18, 71, 0.22),
+        0 0 0 1px rgba(124, 58, 237, 0.14);
+      overflow: hidden;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .spread.active {
+      display: grid;
+      animation: fadeTurn 0.28s ease;
+    }
+    @keyframes fadeTurn {
+      from { opacity: 0.4; transform: scale(0.992); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .spread::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 34px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(45, 18, 71, 0) 0%,
+        rgba(45, 18, 71, 0.08) 42%,
+        rgba(45, 18, 71, 0.16) 50%,
+        rgba(45, 18, 71, 0.06) 58%,
+        rgba(45, 18, 71, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .sheet {
+      position: relative;
+      padding: 28px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .sheet-left {
+      background: linear-gradient(180deg, #FDFBFF 0%, #F7F1FC 100%);
+      border-right: 1px solid rgba(45, 18, 71, 0.06);
+    }
+    .sheet-right {
+      background: linear-gradient(180deg, #FFFDFB 0%, #FAF6FF 100%);
+    }
+
+    .sheet-frame {
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(212, 155, 39, 0.38);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .cover-sheet {
+      background: radial-gradient(circle at top, #FAF4FF 0%, #EFE2FA 60%, #E4CFF6 100%);
+      text-align: center;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-sheet {
+      background: radial-gradient(circle at center, #3E1C61 0%, #260E3E 100%);
+      color: #F4EAFF;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+    .back-sheet .sheet-frame { border-color: rgba(242, 196, 90, 0.55); }
+
+    .cover-badge {
+      display: inline-block;
+      background: #2D1247;
+      color: #F2C45A;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+    .cover-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 27px;
+      line-height: 1.12;
+      color: var(--plum);
+      margin: 6px 0 2px;
+    }
+    .cover-title span { color: var(--magenta); }
+    .cover-sub {
+      font-size: 12.5px;
+      color: #6B4794;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .art-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .art-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 12px 28px rgba(45, 18, 71, 0.16);
+      display: block;
+    }
+    .cover-art-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-art-frame img {
+      max-width: 86%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 14px 32px rgba(45, 18, 71, 0.22);
+      display: block;
+    }
+
+    .story-flow {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 4px 8px;
+    }
+    .story-dropcap::first-letter {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 44px;
+      float: left;
+      line-height: 0.85;
+      padding-right: 8px;
+      padding-top: 4px;
+      color: var(--magenta);
+      font-weight: 700;
+    }
+    .story-p {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17.5px;
+      line-height: 1.62;
+      color: var(--plum);
+      margin: 0;
+    }
+    .story-p em {
+      color: var(--magenta);
+      font-style: italic;
+    }
+    .story-whisper {
+      font-size: 12.8px;
+      color: #7C6596;
+      font-style: italic;
+      border-left: 3px solid #F2C45A;
+      padding-left: 12px;
+      margin-top: 2px;
+    }
+
+    .folio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #8A74A3;
+      padding-top: 8px;
+      border-top: 1px solid rgba(124, 58, 237, 0.12);
+    }
+
+    .seal-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+    .seal-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #D49B27;
+      object-fit: cover;
+    }
+
+    .back-logo {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 3px solid #F2C45A;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .back-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+
+    /* Moldura especial para colar a foto da lembrancinha de 1 ano */
+    .photo-paste-zone {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      margin: 10px 0 8px;
+      background: #FFFFFF;
+      border: 2.5px dashed #D49B27;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 8px;
+      box-shadow: inset 0 0 24px rgba(242, 196, 90, 0.12);
+    }
+    .corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: #D62872;
+      border-style: solid;
+    }
+    .c-tl { top: 10px; left: 10px; border-width: 3px 0 0 3px; border-radius: 5px 0 0 0; }
+    .c-tr { top: 10px; right: 10px; border-width: 3px 3px 0 0; border-radius: 0 5px 0 0; }
+    .c-bl { bottom: 10px; left: 10px; border-width: 0 0 3px 3px; border-radius: 0 0 0 5px; }
+    .c-br { bottom: 10px; right: 10px; border-width: 0 3px 3px 0; border-radius: 0 0 5px 0; }
+
+    .note-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .note-line {
+      border-bottom: 1.5px dashed #D5BEEF;
+      height: 18px;
+      font-size: 11px;
+      color: #8A74A3;
+    }
+
+    .coloring-box {
+      flex: 1;
+      min-height: 0;
+      border: 2px solid #2D1247;
+      border-radius: 14px;
+      background: #fff;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .coloring-box svg { width: 100%; height: 100%; }
+
+    body.show-all .spread {
+      display: grid !important;
+      margin-bottom: 24px;
+    }
+    body.show-all .book-controls { display: none; }
+
+    @media (max-width: 820px) {
+      .spread { aspect-ratio: auto; grid-template-columns: 1fr; }
+      .spread::after { display: none; }
+      .sheet { min-height: 420px; padding: 24px 20px; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar, .book-controls { display: none !important; }
+      .stage { padding: 0; display: block; }
+      .book-viewport { max-width: none; }
+      .spread {
+        display: grid !important;
+        width: 297mm;
+        height: 210mm;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .spread:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/images/marca/logo-elisarte-rock-veludo.jpg" alt="ElisArte" />
+      <span>O Primeiro Aninho da Luiza — Edição Completa 16 Páginas | ElisArte</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="toggleViewBtn" onclick="toggleAll()">📖 Ver todas as páginas</button>
+      <a class="btn btn-ghost" href="/livros" style="text-decoration:none;">← Voltar ao site</a><a class="btn btn-primary" href="/encomendar?produto=livro_pet&formato=digital_pdf" style="text-decoration:none;">💜 Quero um livro assim</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="book-controls">
+      <button class="nav-btn" id="prevBtn" onclick="changeSpread(-1)">◀ Página anterior</button>
+      <span class="spread-indicator" id="indicator">Abertura 1 de 8</span>
+      <button class="nav-btn" id="nextBtn" onclick="changeSpread(1)">Virar página ▶</button>
+    </div>
+
+    <div class="book-viewport">
+      <!-- ABERTURA 1: CONTRACAPA + CAPA -->
+      <section class="spread active" data-label="Capa &amp; Contracapa">
+        <div class="sheet back-sheet">
+          <div class="sheet-frame"></div>
+          <div class="back-logo">
+            <img src="/images/marca/logo-elisarte-rock-veludo.jpg" alt="Logo ElisArte" />
+          </div>
+          <h3 style="font-family:'Fraunces',serif;color:#F2C45A;font-size:22px;margin:0 0 10px;">
+            Aqui criamos memórias das suas histórias.
+          </h3>
+          <p style="font-size:13px;line-height:1.65;max-width:340px;color:#EBDCFA;margin:0 0 16px;">
+            Uma história sobre como a chegada da pequena <strong>Luiza</strong> encheu de felicidade os corações da mamãe e do papai, e completou a vida de <strong>Henry</strong> e de <strong>Zizu</strong>!
+          </p>
+          <div style="font-size:12px;color:#F2C45A;border-top:1px solid rgba(242,196,90,0.35);padding-top:12px;">
+            elisarte-oficial.vercel.app • WhatsApp (11) 97694-7419<br />
+            Por Elisama Alves • Ateliê ElisArte
+          </div>
+        </div>
+
+        <div class="sheet cover-sheet">
+          <div class="sheet-frame"></div>
+          <div>
+            <span class="cover-badge">✨ Edição Especial • 1º Aninho ✨</span>
+            <h1 class="cover-title">O Primeiro Aninho<br /><span>da Luiza</span></h1>
+            <p class="cover-sub">Uma história de amor com Henry, Papai, Mamãe e Zizu</p>
+          </div>
+
+          <div class="cover-art-frame">
+            <img src="/images/livros/luiza-1-aninho/01-capa-trio.jpg" alt="Ilustração de capa: Henry, Luiza e Zizu cercados por flores e borboletas" />
+          </div>
+
+          <div class="seal-row">
+            <img src="/images/marca/logo-elisarte-rock-veludo.jpg" alt="Selo ElisArte" />
+            <div style="text-align:left;font-size:11.5px;">
+              <strong style="display:block;font-family:'Fraunces',serif;font-size:14px;color:#2D1247;">ElisArte — Histórias &amp; Ateliê</strong>
+              <span>Livro Personalizado • Por Elisama Alves</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 2: DEDICATÓRIA DOS PAIS ILUSTRADA + INÍCIO DA HISTÓRIA -->
+      <section class="spread" data-label="Páginas 2 e 3 • Antes da Chegada">
+        <div class="sheet sheet-left" style="background: linear-gradient(180deg, #FFF9FD 0%, #F7EEFC 65%, #FBF5FF 100%);">
+          <div class="sheet-frame"></div>
+
+          <!-- Desenhos infantis em estilo giz de cera / feitos por criança no topo -->
+          <svg viewBox="0 0 460 122" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:98px;flex-shrink:0;overflow:visible;">
+            <defs>
+              <filter id="crayonWobble" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+
+            <g filter="url(#crayonWobble)" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Solzinho sorridente desenhado com giz de cera (esquerda) -->
+              <g transform="translate(52, 46)">
+                <circle cx="0" cy="0" r="19" fill="#FFE066" stroke="#F4A236" stroke-width="3.2"/>
+                <path d="M 0 -24 L 2 -34 M 18 -17 L 26 -24 M 24 0 L 35 2 M 17 17 L 25 25 M 0 24 L -2 34 M -17 18 L -25 26 M -24 0 L -34 -2 M -17 -17 L -25 -25" stroke="#F4A236" stroke-width="3.2"/>
+                <circle cx="-6" cy="-3" r="2.2" fill="#4A3461"/>
+                <circle cx="6" cy="-3" r="2.2" fill="#4A3461"/>
+                <path d="M -6 5 Q 0 11 7 4" fill="none" stroke="#D62872" stroke-width="2.4"/>
+              </g>
+
+              <!-- Arco-íris rabiscado à mão no centro -->
+              <path d="M 136 96 C 148 28, 312 24, 324 94" fill="none" stroke="#FF7AA8" stroke-width="8" opacity="0.88"/>
+              <path d="M 149 97 C 160 40, 300 37, 311 95" fill="none" stroke="#FFD166" stroke-width="8" opacity="0.9"/>
+              <path d="M 162 98 C 172 52, 288 50, 298 96" fill="none" stroke="#8CE0B4" stroke-width="8" opacity="0.88"/>
+              <path d="M 175 98 C 184 64, 276 62, 285 96" fill="none" stroke="#B794F4" stroke-width="8" opacity="0.88"/>
+
+              <!-- Nuvem fofinha rabiscada (esquerda-centro) -->
+              <g transform="translate(132, 86)">
+                <path d="M -28 14 C -40 15 -43 2 -33 -4 C -36 -16 -19 -22 -9 -13 C 0 -24 20 -20 22 -5 C 34 -4 37 11 25 15 Z" fill="#FFFFFF" stroke="#8ECAE6" stroke-width="3"/>
+                <circle cx="-8" cy="1" r="1.9" fill="#4A3461"/>
+                <circle cx="6" cy="1" r="1.9" fill="#4A3461"/>
+                <path d="M -4 6 Q 0 10 4 6" fill="none" stroke="#D62872" stroke-width="2"/>
+              </g>
+
+              <!-- Nuvem fofinha rabiscada (direita) -->
+              <g transform="translate(342, 84)">
+                <path d="M -28 14 C -40 15 -43 2 -33 -4 C -36 -16 -19 -22 -9 -13 C 0 -24 20 -20 22 -5 C 34 -4 37 11 25 15 Z" fill="#FFFFFF" stroke="#B794F4" stroke-width="3"/>
+                <circle cx="-8" cy="1" r="1.9" fill="#4A3461"/>
+                <circle cx="6" cy="1" r="1.9" fill="#4A3461"/>
+                <path d="M -4 6 Q 0 10 4 6" fill="none" stroke="#D62872" stroke-width="2"/>
+              </g>
+
+              <!-- Borboletinha desenhada por criança (topo direita) -->
+              <g transform="translate(408, 42) rotate(12)">
+                <path d="M -2 0 C -20 -18 -26 4 -4 5 Z" fill="#FFB3C6" stroke="#D62872" stroke-width="2.5"/>
+                <path d="M 2 0 C 20 -18 26 4 4 5 Z" fill="#FFB3C6" stroke="#D62872" stroke-width="2.5"/>
+                <path d="M -2 5 C -16 14 -12 24 -2 14 Z" fill="#D0BFFF" stroke="#7C3AED" stroke-width="2.3"/>
+                <path d="M 2 5 C 16 14 12 24 2 14 Z" fill="#D0BFFF" stroke="#7C3AED" stroke-width="2.3"/>
+                <line x1="0" y1="-4" x2="0" y2="16" stroke="#4A3461" stroke-width="3.2"/>
+                <path d="M -1 -4 Q -8 -14 -13 -12 M 1 -4 Q 8 -14 13 -12" fill="none" stroke="#4A3461" stroke-width="2"/>
+              </g>
+
+              <!-- Estrelinhas rabiscadas -->
+              <path d="M 230 10 L 234 21 L 245 22 L 236 29 L 239 40 L 230 33 L 221 40 L 224 29 L 215 22 L 226 21 Z" fill="#FFE066" stroke="#E59F22" stroke-width="2.2"/>
+              <path d="M 102 22 L 105 29 L 113 30 L 107 35 L 109 42 L 102 38 L 95 42 L 97 35 L 91 30 L 99 29 Z" fill="#FFD166" stroke="#E59F22" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div style="margin:auto;text-align:center;max-width:356px;background:rgba(255,255,255,0.88);border:1.5px solid #E8D8F7;border-radius:20px;padding:18px 20px;box-shadow:0 8px 22px rgba(124,58,237,0.07);">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#D62872;">✨ Dedicatória da Família ✨</span>
+            <h2 style="font-family:'Fraunces',serif;font-size:23px;color:#2D1247;margin:6px 0 10px;">Para a nossa pequena Luiza</h2>
+            <p style="font-size:13.5px;line-height:1.68;color:#513B69;margin:0;">
+              Neste seu <strong>primeiro aninho</strong>, guardamos neste livro toda a felicidade que a sua chegada trouxe para o coração da <strong>mamãe</strong> e do <strong>papai</strong> — e o quanto você completou o sorriso do seu irmão <strong>Henry</strong> e a alegria do nosso fiel <strong>Zizu</strong>.
+            </p>
+            <p style="font-family:'Fraunces',serif;font-style:italic;color:#D62872;font-size:14px;margin:12px 0 0;">
+              Você é o nosso sonho mais lindo realizado! 💛
+            </p>
+          </div>
+
+          <!-- Desenhos de criança no rodapé: pirulitos rabiscados, balões, florzinhas e corações -->
+          <svg viewBox="0 0 460 106" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:88px;flex-shrink:0;overflow:visible;">
+            <g filter="url(#crayonWobble)" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Graminha rabiscada bem infantil -->
+              <path d="M 18 96 Q 120 88 230 95 Q 345 100 442 93" fill="none" stroke="#8CE0B4" stroke-width="5"/>
+
+              <!-- Pirulito gigante desenhado com lápis de cor (esquerda) -->
+              <g transform="translate(58, 40) rotate(-14)">
+                <path d="M 0 22 L 2 58" stroke="#D4A373" stroke-width="5.5"/>
+                <circle cx="0" cy="0" r="22" fill="#FF9EC2" stroke="#D62872" stroke-width="3"/>
+                <path d="M 1 -15 C 14 -14, 15 11, -3 12 C -14 12, -13 -7, 1 -7 C 8 -7, 8 4, -1 3" fill="none" stroke="#FFF9E6" stroke-width="3.6"/>
+              </g>
+
+              <!-- Balãozinho lilás desenhado à mão -->
+              <g transform="translate(128, 34) rotate(-8)">
+                <path d="M 0 22 Q -6 40 5 56 Q -2 62 3 68" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+                <path d="M -16 -4 C -17 -22 17 -22 16 -3 C 15 15 6 22 0 22 C -6 22 -15 15 -16 -4 Z" fill="#D0BFFF" stroke="#7C3AED" stroke-width="2.8"/>
+                <path d="M -8 -10 Q -5 -15 -2 -10" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+              </g>
+
+              <!-- Florzinha infantil no caule (esquerda-centro) -->
+              <g transform="translate(186, 56)">
+                <path d="M 0 10 Q -3 26 2 38" fill="none" stroke="#52B788" stroke-width="3.2"/>
+                <path d="M 0 26 Q -12 20 -14 27" fill="none" stroke="#52B788" stroke-width="3"/>
+                <circle cx="0" cy="-10" r="7" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+                <circle cx="10" cy="-2" r="7" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+                <circle cx="6" cy="9" r="7" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+                <circle cx="-6" cy="9" r="7" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+                <circle cx="-10" cy="-2" r="7" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+                <circle cx="0" cy="0" r="6" fill="#FF7AA8" stroke="#D62872" stroke-width="2"/>
+              </g>
+
+              <!-- Coraçãozinho rabiscado no centro -->
+              <path d="M 248 48 C 248 36 232 34 230 46 C 228 34 212 36 212 48 C 212 62 230 74 230 74 C 230 74 248 62 248 48 Z" fill="#FF85B3" stroke="#D62872" stroke-width="2.8"/>
+
+              <!-- Florzinha infantil (direita-centro) -->
+              <g transform="translate(278, 58)">
+                <path d="M 0 10 Q 3 25 -1 36" fill="none" stroke="#52B788" stroke-width="3.2"/>
+                <circle cx="0" cy="-9" r="6.5" fill="#FFB3C6" stroke="#D62872" stroke-width="2"/>
+                <circle cx="9" cy="-2" r="6.5" fill="#FFB3C6" stroke="#D62872" stroke-width="2"/>
+                <circle cx="6" cy="8" r="6.5" fill="#FFB3C6" stroke="#D62872" stroke-width="2"/>
+                <circle cx="-6" cy="8" r="6.5" fill="#FFB3C6" stroke="#D62872" stroke-width="2"/>
+                <circle cx="-9" cy="-2" r="6.5" fill="#FFB3C6" stroke="#D62872" stroke-width="2"/>
+                <circle cx="0" cy="0" r="5.5" fill="#FFE066" stroke="#E59F22" stroke-width="2"/>
+              </g>
+
+              <!-- Balãozinho amarelo desenhado à mão -->
+              <g transform="translate(334, 36) rotate(8)">
+                <path d="M 0 22 Q 6 40 -4 56" fill="none" stroke="#E59F22" stroke-width="2.2"/>
+                <path d="M -16 -4 C -17 -22 17 -22 16 -3 C 15 15 6 22 0 22 C -6 22 -15 15 -16 -4 Z" fill="#FFE066" stroke="#E59F22" stroke-width="2.8"/>
+                <path d="M -7 -10 Q -4 -14 -1 -10" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+              </g>
+
+              <!-- Pirulito espiral verde-menta/amarelo (direita) -->
+              <g transform="translate(402, 42) rotate(14)">
+                <path d="M 0 22 L -2 58" stroke="#D4A373" stroke-width="5.5"/>
+                <circle cx="0" cy="0" r="22" fill="#9BF6CE" stroke="#3D9970" stroke-width="3"/>
+                <path d="M -1 -15 C -14 -14, -15 11, 3 12 C 14 12, 13 -7, -1 -7 C -8 -7, -8 4, 1 3" fill="none" stroke="#FFFDF5" stroke-width="3.6"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>2</span></div>
+        </div>
+
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div class="story-flow">
+            <p class="story-p story-dropcap">
+              Era uma vez uma casa cheia de carinho, onde moravam a mamãe, o papai, um menino de coração gigante chamado <strong>Henry</strong> e o seu fiel amigo de quatro patas, <strong>Zizu</strong>.
+            </p>
+            <p class="story-p">
+              Henry e Zizu eram inseparáveis: corriam pelo quintal, inventavam aventuras escondidas nas nuvens e enchiam a casa de risadas. Mas, nos fins de tarde tranquilos, eles olhavam para o céu como se sentissem o mesmo segredo que os pais já guardavam no coração: <em>faltava um pedacinho mágico para aquela família ficar completa.</em>
+            </p>
+          </div>
+          <div class="folio"><span>Era uma vez...</span><span>3</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 3: ILUSTRAÇÃO HENRY & ZIZU NAS NUVENS + A CHEGADA DA LUIZA E A ALEGRIA DOS PAIS -->
+      <section class="spread" data-label="Páginas 4 e 5 • A Chegada da Luiza">
+        <div class="sheet sheet-left">
+          <div class="sheet-frame"></div>
+          <div class="art-frame">
+            <img src="/images/livros/luiza-1-aninho/02-henry-zizu-nuvens.jpg" alt="Henry e Zizu deitados na grama olhando para as nuvens" />
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>4</span></div>
+        </div>
+
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div class="story-flow">
+            <p class="story-p">
+              Até que, num dia iluminado, a porta se abriu trazendo o maior presente de todos: <strong>a pequena Luiza chegou!</strong>
+            </p>
+            <p class="story-p">
+              Os olhos da <strong>mamãe</strong> e do <strong>papai</strong> brilharam de uma felicidade que quase não cabia no peito. Bastou o primeiro sorriso da Luiza — pequenininha e cheia de alegria — para que <em>tudo mudasse</em>: a casa inteira ganhou mais cor, música e um amor infinito.
+            </p>
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>5</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 4: ILUSTRAÇÃO SALA ILUMINADA + ORGULHO DOS PAIS, HENRY E ZIZU -->
+      <section class="spread" data-label="Páginas 6 e 7 • Tudo Mudou para Melhor">
+        <div class="sheet sheet-left">
+          <div class="sheet-frame"></div>
+          <div class="art-frame">
+            <img src="/images/livros/luiza-1-aninho/03-chegada-luiza-sala.jpg" alt="Henry abraçando Luiza na sala iluminada com Zizu ao lado" />
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>6</span></div>
+        </div>
+
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div class="story-flow">
+            <p class="story-p">
+              Enquanto a mamãe e o papai sorriam emocionados vendo a família crescer, <strong>Henry</strong> descobriu o superpoder mais bonito de todos: <strong>ser irmão mais velho!</strong> Com calma e ternura, ele aprendeu a segurar Luiza no colo e arrancar suas melhores gargalhadas.
+            </p>
+            <p class="story-p">
+              E o <strong>Zizu</strong>? Virou o guardião oficial! Sempre pertinho com suas patinhas macias, acompanhando cada descoberta da irmãzinha com o rabinho abanando sem parar.
+            </p>
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>7</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 5: ILUSTRAÇÃO BOLINHAS DE SABÃO + UM ANO DE ALEGRIA -->
+      <section class="spread" data-label="Páginas 8 e 9 • A Alegria dos Três">
+        <div class="sheet sheet-left">
+          <div class="sheet-frame"></div>
+          <div class="art-frame">
+            <img src="/images/livros/luiza-1-aninho/04-trio-bolinhas-sabao.jpg" alt="Henry, Luiza e Zizu brincando com bolinhas de sabão e brinquedos" />
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>8</span></div>
+        </div>
+
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div class="story-flow">
+            <p class="story-p">
+              Os meses passaram voando, cheios de bolinhas de sabão pela sala, brinquedos espalhados pelo tapete e do olhar apaixonado dos pais celebrando cada primeiro passinho e cada nova risada.
+            </p>
+            <p class="story-p">
+              E hoje chegou o grande dia: <strong>Luiza completou o seu primeiro aninho!</strong> Um ano inteiro provando para a mamãe, para o papai e para toda a família que o amor não se divide — <em>ele se multiplica</em>!
+            </p>
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>9</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 6: ILUSTRAÇÃO FESTA 1 ANINHO + FINAL EMOCIONANTE -->
+      <section class="spread" data-label="Páginas 10 e 11 • Feliz 1º Aninho!">
+        <div class="sheet sheet-left">
+          <div class="sheet-frame"></div>
+          <div class="art-frame">
+            <img src="/images/livros/luiza-1-aninho/05-festa-1-aninho.jpg" alt="Festa encantada de 1 aninho da Luiza com Henry, Zizu, bolinho e borboletas" />
+          </div>
+          <div class="folio"><span>O Primeiro Aninho da Luiza</span><span>10</span></div>
+        </div>
+
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div class="story-flow">
+            <p class="story-p">
+              Agora, quando o dia termina e a casa se acalma, o coração da mamãe e do papai transborda gratidão: não falta mais nada. <strong>Henry, Luiza e Zizu</strong> formam o trio mais feliz do mundo, trazendo amor, proteção e diversão para todos os dias.
+            </p>
+            <p class="story-p">
+              Que o primeiro aninho da Luiza seja apenas o começo de uma vida inteira de aventuras vividas juntinhos, sempre cercados pelo abraço dessa família tão linda!
+            </p>
+            <p class="story-whisper">
+              Feliz 1º aninho, Luiza! Porque aqui, onde o amor mora e vocês três brincam, vive a história mais bonita do mundo. Fim! ✨
+            </p>
+          </div>
+          <div class="folio"><span>Com todo amor • ElisArte</span><span>11</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 7: ESPAÇO PARA COLAR A FOTO DA LEMBRANCINHA DE 1 ANO + COLORIR 1 (HENRY & LUIZA) -->
+      <section class="spread" data-label="Páginas 12 e 13 • Foto da Lembrancinha &amp; Colorir Henry e Luiza">
+        <div class="sheet sheet-left">
+          <div class="sheet-frame"></div>
+          <div>
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#D62872;">📸 Memória para Guardar para Sempre</span>
+            <h3 style="font-family:'Fraunces',serif;font-size:21px;color:#2D1247;margin:4px 0 4px;">Nossa Foto da Lembrancinha de 1 Ano</h3>
+            <p style="font-size:12px;line-height:1.5;color:#513B69;margin:0;">
+              Espaço reservado para a mamãe e o papai colarem uma foto especial da lembrancinha ou da festinha de 1 aninho da Luiza!
+            </p>
+          </div>
+
+          <div class="photo-paste-zone">
+            <span class="corner c-tl"></span>
+            <span class="corner c-tr"></span>
+            <span class="corner c-bl"></span>
+            <span class="corner c-br"></span>
+            <div style="font-size:32px;">🎀📷🎂</div>
+            <strong style="font-family:'Fraunces',serif;font-size:15px;color:#2D1247;">Cole aqui a foto da lembrancinha de 1 aninho</strong>
+            <span style="font-size:11.5px;color:#7C6596;max-width:260px;">Tamanho sugerido: foto 10×15 cm ou polaroid com fita dupla face</span>
+          </div>
+
+          <div class="note-lines">
+            <div class="note-line">Data especial: ____ / ____ / ______</div>
+            <div class="note-line">Recadinho da mamãe e do papai:</div>
+          </div>
+
+          <div class="folio"><span>Álbum afetivo da família • ElisArte</span><span>12</span></div>
+        </div>
+
+        <!-- PÁGINA 13: BÔNUS PARA COLORIR 1 — HENRY & LUIZA JUNTOS! -->
+        <div class="sheet sheet-right" style="background:#fff;">
+          <div class="sheet-frame"></div>
+          <div style="text-align:center;">
+            <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#2D1247;">🎨 Bônus para Colorir 1 • Irmãos</span>
+            <h3 style="font-family:'Fraunces',serif;font-size:17.5px;color:#2D1247;margin:3px 0 0;">Pinte o Henry e a Luiza na Festa de 1 Aninho!</h3>
+          </div>
+
+          <div class="coloring-box">
+            <svg viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1E1428" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Bandeirinhas de festa no topo -->
+              <path d="M 35 65 Q 300 115 565 65" stroke-width="3.5"/>
+              <polygon points="85,76 115,82 97,118" fill="#fff" stroke-width="3.2"/>
+              <polygon points="155,87 188,91 170,128" fill="#fff" stroke-width="3.2"/>
+              <polygon points="235,93 268,95 251,132" fill="#fff" stroke-width="3.2"/>
+              <polygon points="332,95 365,93 349,132" fill="#fff" stroke-width="3.2"/>
+              <polygon points="412,91 445,87 430,128" fill="#fff" stroke-width="3.2"/>
+              <polygon points="485,82 515,76 503,118" fill="#fff" stroke-width="3.2"/>
+
+              <!-- Balões -->
+              <ellipse cx="88" cy="180" rx="32" ry="40" fill="#fff" stroke-width="4"/>
+              <path d="M 88 220 Q 95 260 80 295" stroke-width="3"/>
+              <ellipse cx="512" cy="175" rx="32" ry="40" fill="#fff" stroke-width="4"/>
+              <path d="M 512 215 Q 505 255 520 290" stroke-width="3"/>
+
+              <!-- Borboleta entre os irmãos -->
+              <g transform="translate(300, 155)">
+                <ellipse cx="-20" cy="-8" rx="22" ry="15" fill="#fff" stroke-width="3.5"/>
+                <ellipse cx="20" cy="-8" rx="22" ry="15" fill="#fff" stroke-width="3.5"/>
+                <ellipse cx="-14" cy="12" rx="15" ry="11" fill="#fff" stroke-width="3.5"/>
+                <ellipse cx="14" cy="12" rx="15" ry="11" fill="#fff" stroke-width="3.5"/>
+                <ellipse cx="0" cy="3" rx="5" ry="18" fill="#fff" stroke-width="3.5"/>
+                <path d="M -2 -14 Q -9 -26 -15 -24" stroke-width="2.5"/>
+                <path d="M 2 -14 Q 9 -26 15 -24" stroke-width="2.5"/>
+              </g>
+
+              <!-- Coração fofo acima -->
+              <path d="M 320 56 C 320 44 302 42 300 54 C 298 42 280 44 280 56 C 280 70 300 84 300 84 C 300 84 320 70 320 56 Z" fill="#fff" stroke-width="3.5"/>
+
+              <!-- HENRY (esquerda — 9 anos, cabelo curtinho fofo, camisa polo, abraçando Luiza) -->
+              <!-- Orelhas -->
+              <circle cx="152" cy="285" r="14" fill="#fff" stroke-width="4"/>
+              <circle cx="282" cy="285" r="14" fill="#fff" stroke-width="4"/>
+              <!-- Cabelinho curtinho crespo/estiloso do Henry -->
+              <path d="M 156 266 C 154 220 184 196 217 196 C 250 196 280 220 278 266 C 266 244 242 238 217 238 C 192 238 168 244 156 266 Z" fill="#fff" stroke-width="4.5"/>
+              <!-- Rosto do Henry -->
+              <path d="M 160 264 C 158 318 182 348 217 348 C 252 348 276 318 274 264 C 262 246 240 240 217 240 C 194 240 172 246 160 264 Z" fill="#fff" stroke-width="4.5"/>
+              <!-- Olhos, sobrancelhas, sardinhas e sorrisão do Henry -->
+              <path d="M 182 266 Q 194 259 206 266" stroke-width="3.2"/>
+              <path d="M 228 266 Q 240 259 252 266" stroke-width="3.2"/>
+              <circle cx="194" cy="284" r="9" fill="#1E1428"/>
+              <circle cx="191" cy="281" r="3" fill="#fff" stroke="none"/>
+              <circle cx="240" cy="284" r="9" fill="#1E1428"/>
+              <circle cx="237" cy="281" r="3" fill="#fff" stroke="none"/>
+              <path d="M 213 296 Q 217 302 221 296" stroke-width="3"/>
+              <!-- Sorriso aberto alegre -->
+              <path d="M 192 312 Q 217 334 242 312 Z" fill="#fff" stroke-width="3.8"/>
+              <!-- Corpinho e camisa polo do Henry -->
+              <path d="M 150 375 C 156 352 184 346 217 346 C 250 346 278 352 286 375 L 296 510 L 140 510 Z" fill="#fff" stroke-width="4.5"/>
+              <!-- Gola polo -->
+              <polygon points="196,348 217,376 184,376" fill="#fff" stroke-width="3.5"/>
+              <polygon points="238,348 217,376 250,376" fill="#fff" stroke-width="3.5"/>
+              <line x1="217" y1="376" x2="217" y2="412" stroke-width="3.2"/>
+              <!-- Braço esquerdo do Henry abraçando a Luiza -->
+              <path d="M 278 408 C 312 426 334 434 358 430 C 370 428 372 448 354 454 C 325 462 292 452 272 436" fill="#fff" stroke-width="4.2"/>
+              <!-- Braço direito do Henry acenando -->
+              <path d="M 152 388 C 122 415 118 455 138 470 C 150 478 164 468 158 450" fill="#fff" stroke-width="4.2"/>
+
+              <!-- LUIZA (direita — 1 aninho, duas maria-chiquinhas fofas, vestidinho florido!) -->
+              <!-- Duas maria-chiquinhas fofas -->
+              <circle cx="348" cy="252" r="22" fill="#fff" stroke-width="4"/>
+              <circle cx="446" cy="252" r="22" fill="#fff" stroke-width="4"/>
+              <!-- Lacinhos nas maria-chiquinhas -->
+              <ellipse cx="358" cy="264" rx="10" ry="6" fill="#fff" stroke-width="3"/>
+              <ellipse cx="436" cy="264" rx="10" ry="6" fill="#fff" stroke-width="3"/>
+              <!-- Orelhinhas -->
+              <circle cx="344" cy="316" r="11" fill="#fff" stroke-width="3.8"/>
+              <circle cx="450" cy="316" r="11" fill="#fff" stroke-width="3.8"/>
+              <!-- Rostinho redondo de bebê da Luiza -->
+              <circle cx="397" cy="315" r="52" fill="#fff" stroke-width="4.5"/>
+              <!-- Franjinha fofa -->
+              <path d="M 355 292 Q 375 270 397 278 Q 418 270 439 292" stroke-width="3.8"/>
+              <!-- Olhinhos grandes brilhantes de bebê -->
+              <circle cx="378" cy="314" r="9.5" fill="#1E1428"/>
+              <circle cx="375" cy="310" r="3.2" fill="#fff" stroke="none"/>
+              <circle cx="416" cy="314" r="9.5" fill="#1E1428"/>
+              <circle cx="413" cy="310" r="3.2" fill="#fff" stroke="none"/>
+              <!-- Bochechinhas e sorrisinho doce -->
+              <circle cx="364" cy="330" r="7" stroke-width="2.2"/>
+              <circle cx="430" cy="330" r="7" stroke-width="2.2"/>
+              <path d="M 382 336 Q 397 352 412 336" stroke-width="3.8"/>
+              <!-- Vestidinho rodado com florzinhas da Luiza -->
+              <path d="M 356 368 C 368 362 426 362 438 368 L 468 498 Q 397 516 326 498 Z" fill="#fff" stroke-width="4.5"/>
+              <!-- Florzinhas no vestidinho para colorir -->
+              <circle cx="375" cy="435" r="10" fill="#fff" stroke-width="2.8"/>
+              <circle cx="418" cy="458" r="10" fill="#fff" stroke-width="2.8"/>
+              <circle cx="396" cy="402" r="8" fill="#fff" stroke-width="2.8"/>
+              <!-- Mãozinha fofa da Luiza acenando -->
+              <path d="M 442 384 C 468 378 486 355 478 340 C 470 328 454 340 448 356" fill="#fff" stroke-width="4"/>
+
+              <!-- Bolinho de 1 aninho na frente -->
+              <rect x="262" y="476" width="76" height="44" rx="10" fill="#fff" stroke-width="4"/>
+              <path d="M 262 492 Q 281 504 300 492 Q 319 504 338 492" stroke-width="3.2"/>
+              <!-- Velinha nº 1 -->
+              <rect x="295" y="446" width="10" height="30" rx="3" fill="#fff" stroke-width="3.2"/>
+              <path d="M 300 424 C 308 434 306 444 300 446 C 294 444 292 434 300 424 Z" fill="#fff" stroke-width="3"/>
+
+              <!-- Gramado + faixa com nomes para colorir -->
+              <path d="M 35 524 Q 300 508 565 524" stroke-width="4"/>
+              <rect x="105" y="544" width="390" height="50" rx="25" fill="#fff" stroke-width="4"/>
+              <text x="300" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#fff" stroke="#1E1428" stroke-width="2">HENRY &amp; LUIZA • 1 ANINHO</text>
+            </svg>
+          </div>
+          <div class="folio"><span>Bônus criativo 1 • ElisArte</span><span>13</span></div>
+        </div>
+      </section>
+
+      <!-- ABERTURA 8: COLORIR 2 (ZIZU) + SELO PEDAGÓGICO FINAL -->
+      <section class="spread" data-label="Páginas 14 e 15 • Colorir Zizu &amp; Encerramento">
+        <div class="sheet sheet-left" style="background:#fff;">
+          <div class="sheet-frame"></div>
+          <div style="text-align:center;">
+            <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#2D1247;">🎨 Bônus para Colorir 2 • Melhor Amigo</span>
+            <h3 style="font-family:'Fraunces',serif;font-size:17.5px;color:#2D1247;margin:3px 0 0;">Pinte o Zizu no Jardim das Borboletas!</h3>
+          </div>
+          <div class="coloring-box">
+            <svg viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1E1428" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 70 280 A 230 230 0 0 1 530 280" stroke-width="5"/>
+              <path d="M 105 280 A 195 195 0 0 1 495 280" stroke-width="4"/>
+              <path d="M 140 280 A 160 160 0 0 1 460 280" stroke-width="4"/>
+              <g transform="translate(110, 120) rotate(-14)">
+                <ellipse cx="-24" cy="-10" rx="26" ry="18" fill="#fff" stroke-width="4"/>
+                <ellipse cx="24" cy="-10" rx="26" ry="18" fill="#fff" stroke-width="4"/>
+                <ellipse cx="-18" cy="16" rx="18" ry="14" fill="#fff" stroke-width="4"/>
+                <ellipse cx="18" cy="16" rx="18" ry="14" fill="#fff" stroke-width="4"/>
+                <ellipse cx="0" cy="4" rx="6" ry="22" fill="#fff" stroke-width="4"/>
+              </g>
+              <g transform="translate(490, 120) rotate(14)">
+                <ellipse cx="-24" cy="-10" rx="26" ry="18" fill="#fff" stroke-width="4"/>
+                <ellipse cx="24" cy="-10" rx="26" ry="18" fill="#fff" stroke-width="4"/>
+                <ellipse cx="-18" cy="16" rx="18" ry="14" fill="#fff" stroke-width="4"/>
+                <ellipse cx="18" cy="16" rx="18" ry="14" fill="#fff" stroke-width="4"/>
+                <ellipse cx="0" cy="4" rx="6" ry="22" fill="#fff" stroke-width="4"/>
+              </g>
+              <polygon points="300,24 308,44 330,46 313,60 318,82 300,70 282,82 287,60 270,46 292,44" fill="#fff" stroke-width="3.8"/>
+              <path d="M 40 520 Q 190 494 300 508 Q 430 522 560 502" stroke-width="4.5"/>
+              <path d="M 388 456 C 428 444 444 411 430 391 C 418 376 402 390 408 408 C 412 421 402 432 382 438" fill="#fff" stroke-width="5"/>
+              <path d="M 225 358 C 202 403 198 468 222 512 L 378 512 C 402 468 398 403 375 358 Z" fill="#fff" stroke-width="5"/>
+              <path d="M 248 418 L 244 508 C 244 524 278 524 278 508 L 280 428" fill="#fff" stroke-width="5"/>
+              <path d="M 352 418 L 356 508 C 356 524 322 524 322 508 L 320 428" fill="#fff" stroke-width="5"/>
+              <polygon points="300,374 272,394 300,462 328,394" fill="#fff" stroke-width="4.5"/>
+              <path d="M 284 374 C 260 358 256 392 284 384 Z" fill="#fff" stroke-width="4"/>
+              <path d="M 316 374 C 340 358 344 392 316 384 Z" fill="#fff" stroke-width="4"/>
+              <circle cx="300" cy="379" r="9" fill="#fff" stroke-width="4"/>
+              <path d="M 218 238 C 175 246 164 313 190 340 C 206 354 226 333 228 298" fill="#fff" stroke-width="5"/>
+              <path d="M 382 238 C 425 246 436 313 410 340 C 394 354 374 333 372 298" fill="#fff" stroke-width="5"/>
+              <path d="M 216 268 C 212 203 256 174 300 174 C 344 174 388 203 384 268 C 386 332 350 374 300 374 C 250 374 214 332 216 268 Z" fill="#fff" stroke-width="5"/>
+              <circle cx="266" cy="263" r="15" fill="#1E1428"/>
+              <circle cx="261" cy="258" r="5" fill="#fff" stroke="none"/>
+              <circle cx="334" cy="263" r="15" fill="#1E1428"/>
+              <circle cx="329" cy="258" r="5" fill="#fff" stroke="none"/>
+              <ellipse cx="300" cy="294" rx="18" ry="13" fill="#fff" stroke-width="4.5"/>
+              <path d="M 270 316 Q 285 330 300 314 Q 315 330 330 316" stroke-width="4.5"/>
+              <path d="M 284 323 C 284 354 316 354 316 323" fill="#fff" stroke-width="4"/>
+              <rect x="110" y="544" width="380" height="50" rx="25" fill="#fff" stroke-width="4"/>
+              <text x="300" y="578" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#fff" stroke="#1E1428" stroke-width="2">ZIZU • MELHOR AMIGO</text>
+            </svg>
+          </div>
+          <div class="folio"><span>Bônus criativo 2 • ElisArte</span><span>14</span></div>
+        </div>
+
+        <!-- PÁGINA 15: CERTIFICADO PEDAGÓGICO & SELO DE FAMÍLIA -->
+        <div class="sheet sheet-right">
+          <div class="sheet-frame"></div>
+          <div style="margin:auto;text-align:center;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <img src="/images/marca/logo-elisarte-rock-veludo.jpg" alt="Selo ElisArte" style="width:92px;height:92px;border-radius:50%;border:3px solid #D49B27;object-fit:cover;box-shadow:0 8px 22px rgba(45,18,71,0.18);" />
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#D62872;">✨ Certificado de Memória Afetiva ✨</span>
+            <h3 style="font-family:'Fraunces',serif;font-size:23px;color:#2D1247;margin:0;">Este livro pertence à família de Luiza &amp; Henry</h3>
+            <p style="font-size:13.5px;line-height:1.68;color:#513B69;margin:0;">
+              Criado artesanalmente com <strong>olhar pedagógico</strong> para incentivar o vínculo entre irmãos, o carinho pelos animais e o amor pela leitura em família desde a primeira infância.
+            </p>
+            <div style="margin-top:8px;padding:12px 18px;border-radius:16px;background:#F6EEFC;border:1px solid #E2D1F4;font-size:12px;color:#2D1247;">
+              <strong>ElisArte — Histórias &amp; Ateliê Afetivo</strong><br />
+              Por Elisama Alves • Pedagoga, Ilustradora &amp; Artesã
+            </div>
+          </div>
+          <div class="folio"><span>Edição Exclusiva • 16 páginas</span><span>15</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const spreads = Array.from(document.querySelectorAll('.spread'));
+    const indicator = document.getElementById('indicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const toggleBtn = document.getElementById('toggleViewBtn');
+    let current = 0;
+
+    function render() {
+      spreads.forEach((s, i) => s.classList.toggle('active', i === current));
+      const label = spreads[current].getAttribute('data-label') || '';
+      indicator.textContent = `Abertura ${current + 1} de ${spreads.length} • ${label}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === spreads.length - 1;
+    }
+
+    function changeSpread(delta) {
+      current = Math.max(0, Math.min(spreads.length - 1, current + delta));
+      render();
+    }
+
+    function toggleAll() {
+      const showingAll = document.body.classList.toggle('show-all');
+      toggleBtn.textContent = showingAll ? '📖 Voltar a folhear 1 por vez' : '📖 Ver todas as páginas';
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('show-all')) return;
+      if (e.key === 'ArrowRight') changeSpread(1);
+      if (e.key === 'ArrowLeft') changeSpread(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

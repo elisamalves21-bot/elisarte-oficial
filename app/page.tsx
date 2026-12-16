@@ -128,13 +128,22 @@ export default function HomePage() {
                 pensado com estética de editora autoral e intenção pedagógica.
               </p>
             </div>
-            <Link
-              href="/livros"
-              className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-full border border-[#D62872] bg-white px-5 text-xs font-semibold text-[#D62872] transition-colors hover:bg-[#D62872] hover:text-white sm:self-auto"
-            >
-              Folhear livro interativo
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-2.5 self-start sm:self-auto">
+              <a
+                href="/livros/primeiro-aninho-luiza.html"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#D62872] px-5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#B31D5D]"
+              >
+                <BookHeart className="h-3.5 w-3.5" aria-hidden="true" />
+                Folhear Livro Modelo (16 págs)
+              </a>
+              <Link
+                href="/livros"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D62872] bg-white px-5 text-xs font-semibold text-[#D62872] transition-colors hover:bg-[#D62872] hover:text-white"
+              >
+                Personalizar nomes
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

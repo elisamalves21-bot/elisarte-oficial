@@ -23,11 +23,18 @@ export default function BooksPage() {
           Livros Infantis Personalizados com olhar pedagógico
         </h1>
         <p className="text-base leading-relaxed text-[#513B69]">
-          Começando pela nossa linha inaugural{' '}
-          <strong className="text-[#2D1247]">&ldquo;Meu Melhor Amigo Pet&rdquo;</strong>: cada livro
-          incentiva o prazer pela leitura, a autoestima e o respeito pelos animais, com ilustrações
-          em aquarela, dedicatória da família e páginas exclusivas para colorir.
+          Conheça o nosso modelo oficial de <strong className="text-[#2D1247]">16 páginas</strong>{' '}
+          (história corrida, dedicatória lúdica com desenhos infantis, espaço para foto de lembrança
+          e 2 bônus para colorir) — feito a partir das fotos reais da sua família e do seu pet!
         </p>
+        <div className="pt-2">
+          <a
+            href="/livros/primeiro-aninho-luiza.html"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#D62872] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B31D5D]"
+          >
+            📖 Folhear Livro Modelo Completo — O Primeiro Aninho da Luiza (16 págs)
+          </a>
+        </div>
       </div>
 
       <InteractiveBookPreview />

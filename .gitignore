@@ -18,3 +18,7 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# Materiais locais de clientes (nunca publicar fotos privadas)
+livros-clientes/
+kit-marca-instagram/
