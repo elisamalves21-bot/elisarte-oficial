@@ -23,7 +23,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#F2C45A]/25 bg-[#1A0A24]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#F2C45A]/30 bg-[#3C1C5E]/95 backdrop-blur-md">
       <div className="mx-auto flex h-[78px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
           <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#F2C45A]/85 bg-[#1A0A24] shadow-md">
@@ -75,7 +75,7 @@ export function SiteHeader() {
           </a>
           <Link
             href="/encomendar"
-            className="inline-flex min-h-[42px] items-center rounded-full bg-[#D62872] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#B31D5D]"
+            className="inline-flex min-h-[42px] items-center rounded-full bg-[#E12D7A] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#C21F65]"
           >
             Criar meu livro
           </Link>
@@ -93,7 +93,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#F2C45A]/20 bg-[#220D30] px-4 py-4 md:hidden">
+        <div className="border-t border-[#F2C45A]/25 bg-[#3F1E63] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-2" aria-label="Menu mobile">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;

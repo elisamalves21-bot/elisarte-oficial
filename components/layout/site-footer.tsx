@@ -7,7 +7,7 @@ export function SiteFooter() {
   const waHref = buildWhatsAppUrl('Olá ElisArte! Vim pelo site oficial e gostaria de conversar.');
 
   return (
-    <footer className="mt-20 border-t border-[#F2C45A]/25 bg-[#14071D] text-[#E6D7F2]">
+    <footer className="mt-20 border-t border-[#F2C45A]/30 bg-[#351754] text-[#EFE3FA]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-3">

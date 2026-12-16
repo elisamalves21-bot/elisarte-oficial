@@ -256,10 +256,10 @@ export function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-[#220E33]">
+          <h1 className="font-serif text-3xl font-bold text-white">
             Encomendas ElisArte ({orders.length})
           </h1>
-          <p className="text-xs text-[#765B8A]">Conectada como {userEmail}</p>
+          <p className="text-xs text-[#E4D3F5]">Conectada como {userEmail}</p>
         </div>
 
         <div className="flex items-center gap-2.5">
