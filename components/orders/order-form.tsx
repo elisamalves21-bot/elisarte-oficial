@@ -184,16 +184,16 @@ export function OrderForm() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#5E7E6C]/15 text-[#5E7E6C]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 font-serif text-3xl font-bold text-[#2F2420]">
+        <h2 className="mt-4 font-serif text-3xl font-bold text-[#220E33]">
           Pedido recebido com carinho!
         </h2>
-        <p className="mt-2 text-sm text-[#5A4942]">
+        <p className="mt-2 text-sm text-[#4A355C]">
           Código do seu pedido:{' '}
-          <strong className="rounded-lg bg-[#FBF3E4] px-2.5 py-1 font-mono text-[#2F2420]">
+          <strong className="rounded-lg bg-[#FEF7E0] px-2.5 py-1 font-mono text-[#220E33]">
             {submitted.orderCode}
           </strong>
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-[#5A4942]">
+        <p className="mt-3 text-sm leading-relaxed text-[#4A355C]">
           {submitted.savedInDatabase
             ? 'Seus dados já foram salvos com segurança no painel da ElisArte. Clique abaixo para confirmar os detalhes e o prazo pelo WhatsApp!'
             : 'Clique no botão abaixo para enviar o resumo prontinho direto para o WhatsApp da ElisArte!'}
@@ -204,7 +204,7 @@ export function OrderForm() {
             href={submitted.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#C86D51] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#AE573D]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D62872] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#B31D5D]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Confirmar no WhatsApp da ElisArte
@@ -212,7 +212,7 @@ export function OrderForm() {
           <button
             type="button"
             onClick={() => setSubmitted(null)}
-            className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full border border-[#E9D9CC] bg-[#FDF8F3] px-6 text-sm font-semibold text-[#2F2420]"
+            className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full border border-[#E2D1F0] bg-[#FAF5FF] px-6 text-sm font-semibold text-[#220E33]"
           >
             Fazer outro pedido
           </button>
@@ -225,18 +225,18 @@ export function OrderForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="mx-auto max-w-3xl space-y-6 rounded-3xl border border-[#E9D9CC] bg-white p-6 shadow-sm sm:p-8"
+      className="mx-auto max-w-3xl space-y-6 rounded-3xl border border-[#E2D1F0] bg-white p-6 shadow-sm sm:p-8"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="order-product" className="block text-sm font-semibold text-[#2F2420]">
+          <label htmlFor="order-product" className="block text-sm font-semibold text-[#220E33]">
             1. O que você deseja encomendar?
           </label>
           <select
             id="order-product"
             value={productType}
             onChange={(e) => setProductType(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-[#FDF8F3] px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-[#FAF5FF] px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
           >
             <option value="livro_pet">Livro Personalizado — Melhor Amigo Pet</option>
             <option value="combo_livro_boneca">Combo Livro Personalizado + Bonequinha</option>
@@ -246,14 +246,14 @@ export function OrderForm() {
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="order-format" className="block text-sm font-semibold text-[#2F2420]">
+          <label htmlFor="order-format" className="block text-sm font-semibold text-[#220E33]">
             2. Formato desejado
           </label>
           <select
             id="order-format"
             value={formatType}
             onChange={(e) => setFormatType(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-[#FDF8F3] px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-[#FAF5FF] px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
           >
             <option value="digital_pdf">Digital em PDF + 2 páginas de colorir</option>
             <option value="impresso">Livro Impresso + PDF de brinde</option>
@@ -264,11 +264,11 @@ export function OrderForm() {
       </div>
 
       {/* Dados da cliente */}
-      <div className="space-y-4 border-t border-[#E9D9CC] pt-5">
-        <h2 className="font-serif text-xl font-bold text-[#2F2420]">Seus dados de contato</h2>
+      <div className="space-y-4 border-t border-[#E2D1F0] pt-5">
+        <h2 className="font-serif text-xl font-bold text-[#220E33]">Seus dados de contato</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <label htmlFor="cust-name" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="cust-name" className="block text-xs font-semibold text-[#4A355C]">
               Seu nome *
             </label>
             <input
@@ -278,11 +278,11 @@ export function OrderForm() {
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Seu nome completo"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="cust-wa" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="cust-wa" className="block text-xs font-semibold text-[#4A355C]">
               WhatsApp com DDD *
             </label>
             <input
@@ -292,11 +292,11 @@ export function OrderForm() {
               value={customerWhatsapp}
               onChange={(e) => setCustomerWhatsapp(e.target.value)}
               placeholder="(11) 99999-0000"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="cust-email" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="cust-email" className="block text-xs font-semibold text-[#4A355C]">
               E-mail (para entrega do PDF)
             </label>
             <input
@@ -305,21 +305,21 @@ export function OrderForm() {
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="voce@email.com"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* Personalização */}
-      <div className="space-y-4 border-t border-[#E9D9CC] pt-5">
-        <h2 className="font-serif text-xl font-bold text-[#2F2420]">
+      <div className="space-y-4 border-t border-[#E2D1F0] pt-5">
+        <h2 className="font-serif text-xl font-bold text-[#220E33]">
           {isBookOrder ? 'Detalhes da criança e do pet' : 'Detalhes da personalização'}
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label htmlFor="child-name" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="child-name" className="block text-xs font-semibold text-[#4A355C]">
               Nome da criança (ou pessoa homenageada)
             </label>
             <input
@@ -328,11 +328,11 @@ export function OrderForm() {
               value={childName}
               onChange={(e) => setChildName(e.target.value)}
               placeholder="Ex.: Sofia"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="child-age" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="child-age" className="block text-xs font-semibold text-[#4A355C]">
               Idade
             </label>
             <input
@@ -341,13 +341,13 @@ export function OrderForm() {
               value={childAge}
               onChange={(e) => setChildAge(e.target.value)}
               placeholder="Ex.: 5 anos"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="child-traits" className="block text-xs font-semibold text-[#5A4942]">
+          <label htmlFor="child-traits" className="block text-xs font-semibold text-[#4A355C]">
             Características (cabelo, olhos, cor favorita, óculos, jeitinho)
           </label>
           <input
@@ -356,14 +356,14 @@ export function OrderForm() {
             value={childTraits}
             onChange={(e) => setChildTraits(e.target.value)}
             placeholder="Ex.: Cabelo cacheado castanho, ama cor rosa e brincar no jardim"
-            className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+            className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
           />
         </div>
 
         {isBookOrder && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="pet-name" className="block text-xs font-semibold text-[#5A4942]">
+              <label htmlFor="pet-name" className="block text-xs font-semibold text-[#4A355C]">
                 Nome do melhor amigo pet
               </label>
               <input
@@ -372,18 +372,18 @@ export function OrderForm() {
                 value={petName}
                 onChange={(e) => setPetName(e.target.value)}
                 placeholder="Ex.: Tom, Pipoca ou Piu"
-                className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="pet-species" className="block text-xs font-semibold text-[#5A4942]">
+              <label htmlFor="pet-species" className="block text-xs font-semibold text-[#4A355C]">
                 Tipo do pet
               </label>
               <select
                 id="pet-species"
                 value={petSpecies}
                 onChange={(e) => setPetSpecies(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] bg-white px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] bg-white px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
               >
                 <option value="Cachorro">Cachorro</option>
                 <option value="Gato">Gato</option>
@@ -395,7 +395,7 @@ export function OrderForm() {
         )}
 
         <div className="space-y-1.5">
-          <label htmlFor="dedication" className="block text-xs font-semibold text-[#5A4942]">
+          <label htmlFor="dedication" className="block text-xs font-semibold text-[#4A355C]">
             Frase de dedicatória (para a primeira página ou cartão presente)
           </label>
           <textarea
@@ -404,12 +404,12 @@ export function OrderForm() {
             value={dedication}
             onChange={(e) => setDedication(e.target.value)}
             placeholder="Ex.: Com todo amor da mamãe e do papai para o seu aniversário!"
-            className="w-full rounded-xl border border-[#E9D9CC] bg-white p-3 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+            className="w-full rounded-xl border border-[#E2D1F0] bg-white p-3 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="order-notes" className="block text-xs font-semibold text-[#5A4942]">
+          <label htmlFor="order-notes" className="block text-xs font-semibold text-[#4A355C]">
             Outras observações ou data especial
           </label>
           <textarea
@@ -418,22 +418,22 @@ export function OrderForm() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ex.: Preciso para o dia 25, o pet é branco com orelhas pretas..."
-            className="w-full rounded-xl border border-[#E9D9CC] bg-white p-3 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+            className="w-full rounded-xl border border-[#E2D1F0] bg-white p-3 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
           />
         </div>
 
         {/* Upload opcional privado */}
-        <div className="rounded-2xl border-2 border-dashed border-[#E9D9CC] bg-[#FDF8F3] p-5 text-center">
-          <Upload className="mx-auto h-6 w-6 text-[#C86D51]" aria-hidden="true" />
-          <p className="mt-1.5 text-sm font-semibold text-[#2F2420]">
+        <div className="rounded-2xl border-2 border-dashed border-[#E2D1F0] bg-[#FAF5FF] p-5 text-center">
+          <Upload className="mx-auto h-6 w-6 text-[#D62872]" aria-hidden="true" />
+          <p className="mt-1.5 text-sm font-semibold text-[#220E33]">
             Foto de referência (opcional — até 2 MB)
           </p>
-          <p className="mt-0.5 text-xs text-[#847067]">
+          <p className="mt-0.5 text-xs text-[#765B8A]">
             Sua foto fica em armazenamento privado — apenas a Elisama tem acesso.
           </p>
           <label
             htmlFor="order-ref-photo"
-            className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center rounded-full border border-[#C86D51] bg-white px-4 text-xs font-semibold text-[#C86D51] hover:bg-[#C86D51] hover:text-white"
+            className="mt-3 inline-flex min-h-[38px] cursor-pointer items-center rounded-full border border-[#D62872] bg-white px-4 text-xs font-semibold text-[#D62872] hover:bg-[#D62872] hover:text-white"
           >
             {referenceFile ? `Selecionada: ${referenceFile.name}` : 'Escolher imagem (JPG, PNG, WebP)'}
           </label>
@@ -462,7 +462,7 @@ export function OrderForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C86D51] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#AE573D] disabled:opacity-60"
+          className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D62872] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B31D5D] disabled:opacity-60"
         >
           {submitting ? (
             <>
@@ -474,7 +474,7 @@ export function OrderForm() {
           )}
         </button>
 
-        <p className="flex items-center justify-center gap-1.5 text-xs text-[#847067]">
+        <p className="flex items-center justify-center gap-1.5 text-xs text-[#765B8A]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#5E7E6C]" aria-hidden="true" />
           Dados protegidos com privacidade — nenhum outro cliente vê sua encomenda.
         </p>

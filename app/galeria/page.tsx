@@ -11,10 +11,10 @@ export default function GalleryPage() {
   return (
     <section className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
       <div className="max-w-2xl space-y-2">
-        <h1 className="font-serif text-3xl font-bold text-[#2F2420] sm:text-5xl">
+        <h1 className="font-serif text-3xl font-bold text-[#220E33] sm:text-5xl">
           Galeria do Ateliê
         </h1>
-        <p className="text-base text-[#5A4942]">
+        <p className="text-base text-[#4A355C]">
           Trabalhos reais em bonecas de pano, feltro, cenografia e pintura artística — cada peça
           carrega afeto e acabamento artesanal.
         </p>

@@ -17,11 +17,19 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'ElisArte — Livros Infantis Personalizados & Artesanato Afetivo',
+  metadataBase: new URL('https://elisarte-oficial.vercel.app'),
+  title: 'ElisArte — Livros Infantis Personalizados & Ateliê Afetivo',
   description:
-    'Ateliê ElisArte: livros infantis personalizados com olhar pedagógico, bonecas de pano feitas à mão e mais de 30 anos de tradição artesanal.',
+    'Aqui criamos memórias das suas histórias: livros infantis ilustrados personalizados com olhar pedagógico, bonecas de pano e arte cheia de personalidade.',
   icons: {
-    icon: '/images/logo-elisarte.svg',
+    icon: '/images/marca/logo-elisarte-rock-veludo.jpg',
+    apple: '/images/marca/logo-elisarte-rock-veludo.jpg',
+  },
+  openGraph: {
+    title: 'ElisArte — Aqui criamos memórias das suas histórias',
+    description:
+      'Livros infantis ilustrados personalizados, packs especiais e bonecas artesanais feitas à mão com alma e personalidade.',
+    images: ['/images/marca/logo-elisarte-rock-veludo.jpg'],
   },
 };
 
@@ -32,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${plusJakartaSans.variable}`}>
-      <body className="flex min-h-screen flex-col bg-[#FDF8F3] text-[#5A4942] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#FAF5FF] text-[#4A355C] antialiased">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

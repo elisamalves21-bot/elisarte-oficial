@@ -45,8 +45,8 @@ export function ArtGallery() {
               onClick={() => handleSelectCategory(category)}
               className={`min-h-[40px] cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-[#C86D51] bg-[#C86D51] text-white'
-                  : 'border-[#E9D9CC] bg-white text-[#5A4942] hover:border-[#C86D51]'
+                  ? 'border-[#D62872] bg-[#D62872] text-white'
+                  : 'border-[#E2D1F0] bg-white text-[#4A355C] hover:border-[#D62872]'
               }`}
             >
               {category}
@@ -56,9 +56,9 @@ export function ArtGallery() {
       </div>
 
       {/* Carrossel destaque com marca d'água e logotipo ElisArte */}
-      <div className="overflow-hidden rounded-3xl border border-[#E9D9CC] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-[#E2D1F0] bg-white shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2F2420] lg:aspect-[16/11]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#220E33] lg:aspect-[16/11]">
             <Image
               src={activePiece.image}
               alt={`${activePiece.title} — ${activePiece.category} ElisArte`}
@@ -87,7 +87,7 @@ export function ArtGallery() {
                   className="object-contain"
                 />
               </div>
-              <span className="font-serif text-xs font-bold text-[#2F2420]">ElisArte</span>
+              <span className="font-serif text-xs font-bold text-[#220E33]">ElisArte</span>
             </div>
 
             {/* Setas */}
@@ -97,7 +97,7 @@ export function ArtGallery() {
                 setActiveIndex((prev) => (prev === 0 ? items.length - 1 : prev - 1))
               }
               aria-label="Foto anterior"
-              className="absolute top-1/2 left-3 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#2F2420] shadow-md transition-colors hover:bg-white"
+              className="absolute top-1/2 left-3 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#220E33] shadow-md transition-colors hover:bg-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -105,7 +105,7 @@ export function ArtGallery() {
               type="button"
               onClick={() => setActiveIndex((prev) => (prev + 1) % items.length)}
               aria-label="Próxima foto"
-              className="absolute top-1/2 right-3 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#2F2420] shadow-md transition-colors hover:bg-white"
+              className="absolute top-1/2 right-3 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#220E33] shadow-md transition-colors hover:bg-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -113,17 +113,17 @@ export function ArtGallery() {
 
           <div className="flex flex-col justify-between gap-5 p-6 sm:p-8">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF3E4] px-3 py-1 text-xs font-semibold text-[#847067]">
-                <Sparkles className="h-3.5 w-3.5 text-[#D4A359]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF7E0] px-3 py-1 text-xs font-semibold text-[#765B8A]">
+                <Sparkles className="h-3.5 w-3.5 text-[#F2C45A]" aria-hidden="true" />
                 {activePiece.category} • {safeIndex + 1}/{items.length}
               </span>
-              <h2 className="font-serif text-2xl font-bold text-[#2F2420]">{activePiece.title}</h2>
-              <p className="text-sm leading-relaxed text-[#5A4942]">{activePiece.description}</p>
+              <h2 className="font-serif text-2xl font-bold text-[#220E33]">{activePiece.title}</h2>
+              <p className="text-sm leading-relaxed text-[#4A355C]">{activePiece.description}</p>
             </div>
 
             <Link
               href="/encomendar?produto=boneca_personalizada"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#C86D51] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#AE573D]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#D62872] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#B31D5D]"
             >
               Encomendar peça personalizada
             </Link>
@@ -142,11 +142,11 @@ export function ArtGallery() {
               onClick={() => setActiveIndex(idx)}
               className={`group overflow-hidden rounded-2xl border-2 bg-white text-left transition-all cursor-pointer ${
                 isCurrent
-                  ? 'border-[#C86D51] shadow-md'
-                  : 'border-[#E9D9CC] hover:border-[#D4A359]'
+                  ? 'border-[#D62872] shadow-md'
+                  : 'border-[#E2D1F0] hover:border-[#F2C45A]'
               }`}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7ECE2]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3E8FF]">
                 <Image
                   src={piece.image}
                   alt={piece.title}
@@ -156,8 +156,8 @@ export function ArtGallery() {
                 />
               </div>
               <div className="p-2.5">
-                <p className="truncate text-xs font-bold text-[#2F2420]">{piece.title}</p>
-                <p className="truncate text-[11px] text-[#847067]">{piece.category}</p>
+                <p className="truncate text-xs font-bold text-[#220E33]">{piece.title}</p>
+                <p className="truncate text-[11px] text-[#765B8A]">{piece.category}</p>
               </div>
             </button>
           );

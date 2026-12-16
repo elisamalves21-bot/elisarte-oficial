@@ -167,12 +167,12 @@ export function AdminDashboard() {
 
   if (!configured) {
     return (
-      <div className="mx-auto max-w-lg rounded-3xl border border-[#E9D9CC] bg-white p-8 text-center">
-        <AlertCircle className="mx-auto h-8 w-8 text-[#C86D51]" aria-hidden="true" />
-        <h1 className="mt-3 font-serif text-2xl font-bold text-[#2F2420]">
+      <div className="mx-auto max-w-lg rounded-3xl border border-[#E2D1F0] bg-white p-8 text-center">
+        <AlertCircle className="mx-auto h-8 w-8 text-[#D62872]" aria-hidden="true" />
+        <h1 className="mt-3 font-serif text-2xl font-bold text-[#220E33]">
           Supabase ainda não conectado
         </h1>
-        <p className="mt-2 text-sm text-[#5A4942]">
+        <p className="mt-2 text-sm text-[#4A355C]">
           Configure <code>NEXT_PUBLIC_SUPABASE_URL</code> e{' '}
           <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> na Vercel (ou no <code>.env.local</code>) para
           gerenciar seus pedidos no Painel da Elisama.
@@ -183,22 +183,22 @@ export function AdminDashboard() {
 
   if (checking) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-3xl border border-[#E9D9CC] bg-white p-10 text-center">
-        <Loader2 className="h-7 w-7 animate-spin text-[#C86D51]" aria-hidden="true" />
-        <p className="text-sm text-[#847067]">Verificando acesso ao painel...</p>
+      <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-3xl border border-[#E2D1F0] bg-white p-10 text-center">
+        <Loader2 className="h-7 w-7 animate-spin text-[#D62872]" aria-hidden="true" />
+        <p className="text-sm text-[#765B8A]">Verificando acesso ao painel...</p>
       </div>
     );
   }
 
   if (!userEmail) {
     return (
-      <div className="mx-auto max-w-md rounded-3xl border border-[#E9D9CC] bg-white p-6 shadow-sm sm:p-8">
+      <div className="mx-auto max-w-md rounded-3xl border border-[#E2D1F0] bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-5 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4DDD5] text-[#C86D51]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCE4F0] text-[#D62872]">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h1 className="mt-3 font-serif text-2xl font-bold text-[#2F2420]">Painel da Elisama</h1>
-          <p className="mt-1 text-xs text-[#847067]">
+          <h1 className="mt-3 font-serif text-2xl font-bold text-[#220E33]">Painel da Elisama</h1>
+          <p className="mt-1 text-xs text-[#765B8A]">
             Área privada protegida por RLS para acompanhar encomendas da ElisArte.
           </p>
         </div>
@@ -214,7 +214,7 @@ export function AdminDashboard() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
-            <label htmlFor="admin-email" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="admin-email" className="block text-xs font-semibold text-[#4A355C]">
               E-mail da ElisArte
             </label>
             <input
@@ -224,11 +224,11 @@ export function AdminDashboard() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seuemail@gmail.com"
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="admin-pass" className="block text-xs font-semibold text-[#5A4942]">
+            <label htmlFor="admin-pass" className="block text-xs font-semibold text-[#4A355C]">
               Senha
             </label>
             <input
@@ -237,13 +237,13 @@ export function AdminDashboard() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-[#E9D9CC] px-3.5 text-sm text-[#2F2420] focus:border-[#C86D51] focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-[#E2D1F0] px-3.5 text-sm text-[#220E33] focus:border-[#D62872] focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={signingIn}
-            className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C86D51] px-5 text-sm font-semibold text-white hover:bg-[#AE573D] disabled:opacity-60"
+            className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#D62872] px-5 text-sm font-semibold text-white hover:bg-[#B31D5D] disabled:opacity-60"
           >
             {signingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Entrar no painel'}
           </button>
@@ -256,10 +256,10 @@ export function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-[#2F2420]">
+          <h1 className="font-serif text-3xl font-bold text-[#220E33]">
             Encomendas ElisArte ({orders.length})
           </h1>
-          <p className="text-xs text-[#847067]">Conectada como {userEmail}</p>
+          <p className="text-xs text-[#765B8A]">Conectada como {userEmail}</p>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -267,7 +267,7 @@ export function AdminDashboard() {
             type="button"
             onClick={() => void loadOrders()}
             disabled={loadingOrders}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E9D9CC] bg-white px-4 text-xs font-semibold text-[#2F2420]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E2D1F0] bg-white px-4 text-xs font-semibold text-[#220E33]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loadingOrders ? 'animate-spin' : ''}`} />
             Atualizar
@@ -275,7 +275,7 @@ export function AdminDashboard() {
           <button
             type="button"
             onClick={() => void handleSignOut()}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E9D9CC] bg-white px-4 text-xs font-semibold text-[#5A4942]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#E2D1F0] bg-white px-4 text-xs font-semibold text-[#4A355C]"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sair
@@ -284,7 +284,7 @@ export function AdminDashboard() {
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-[#E9D9CC] bg-white p-10 text-center text-sm text-[#847067]">
+        <div className="rounded-3xl border border-dashed border-[#E2D1F0] bg-white p-10 text-center text-sm text-[#765B8A]">
           Ainda não há encomendas registradas no banco. Assim que uma cliente enviar um pedido em{' '}
           <strong>/encomendar</strong>, ele aparecerá aqui!
         </div>
@@ -299,30 +299,30 @@ export function AdminDashboard() {
             return (
               <div
                 key={order.id}
-                className="rounded-3xl border border-[#E9D9CC] bg-white p-5 shadow-xs sm:p-6"
+                className="rounded-3xl border border-[#E2D1F0] bg-white p-5 shadow-xs sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-[#FBF3E4] px-2.5 py-0.5 font-mono text-xs font-bold text-[#2F2420]">
+                      <span className="rounded-lg bg-[#FEF7E0] px-2.5 py-0.5 font-mono text-xs font-bold text-[#220E33]">
                         {order.order_code}
                       </span>
-                      <span className="rounded-full bg-[#F4DDD5] px-3 py-0.5 text-xs font-semibold text-[#AE573D]">
+                      <span className="rounded-full bg-[#FCE4F0] px-3 py-0.5 text-xs font-semibold text-[#B31D5D]">
                         {ORDER_STATUS_LABELS[order.status] ?? order.status}
                       </span>
-                      <span className="text-xs text-[#847067]">
+                      <span className="text-xs text-[#765B8A]">
                         {new Intl.DateTimeFormat('pt-BR', {
                           dateStyle: 'short',
                           timeStyle: 'short',
                         }).format(new Date(order.created_at))}
                       </span>
                     </div>
-                    <h2 className="mt-2 font-serif text-xl font-bold text-[#2F2420]">
+                    <h2 className="mt-2 font-serif text-xl font-bold text-[#220E33]">
                       {ORDER_PRODUCT_LABELS[order.product_type] ?? order.product_type}
                     </h2>
-                    <p className="text-xs text-[#847067]">
+                    <p className="text-xs text-[#765B8A]">
                       {ORDER_FORMAT_LABELS[order.format_type] ?? order.format_type} • Cliente:{' '}
-                      <strong className="text-[#2F2420]">{order.customer_name}</strong> (
+                      <strong className="text-[#220E33]">{order.customer_name}</strong> (
                       {order.customer_whatsapp})
                     </p>
                   </div>
@@ -333,7 +333,7 @@ export function AdminDashboard() {
                       value={order.status}
                       disabled={updatingId === order.id}
                       onChange={(e) => void handleStatusChange(order.id, e.target.value)}
-                      className="min-h-[38px] rounded-xl border border-[#E9D9CC] bg-[#FDF8F3] px-3 text-xs font-semibold text-[#2F2420]"
+                      className="min-h-[38px] rounded-xl border border-[#E2D1F0] bg-[#FAF5FF] px-3 text-xs font-semibold text-[#220E33]"
                     >
                       <option value="novo">Novo pedido</option>
                       <option value="em_criacao">Em criação</option>
@@ -354,7 +354,7 @@ export function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl bg-[#FDF8F3] p-4 text-xs text-[#5A4942] sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-2 rounded-2xl bg-[#FAF5FF] p-4 text-xs text-[#4A355C] sm:grid-cols-2">
                   {order.child_name && (
                     <p>
                       <strong>Criança:</strong> {order.child_name}{' '}
@@ -388,7 +388,7 @@ export function AdminDashboard() {
                   <button
                     type="button"
                     onClick={() => void handleOpenReferencePhoto(order.reference_photo_path!)}
-                    className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#C86D51] hover:underline"
+                    className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#D62872] hover:underline"
                   >
                     <ImageIcon className="h-3.5 w-3.5" />
                     Abrir foto de referência (link privado temporário)
