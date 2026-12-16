@@ -2,7 +2,7 @@ export const ELISARTE_WHATSAPP =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '5511976947419';
 
 export const ELISARTE_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'contato.elisarte@gmail.com';
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'elisarte.oficial@gmail.com';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${ELISARTE_WHATSAPP}?text=${encodeURIComponent(message)}`;
