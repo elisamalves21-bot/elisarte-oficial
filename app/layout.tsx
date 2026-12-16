@@ -40,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${plusJakartaSans.variable}`}>
-      <body className="flex min-h-screen flex-col text-[#F2E7FF] antialiased">
+      <body className="flex min-h-screen flex-col text-[#513B69] antialiased">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

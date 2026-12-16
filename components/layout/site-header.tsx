@@ -23,10 +23,10 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#F2C45A]/30 bg-[#3C1C5E]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E5D7F4] bg-[#FAF7FE]/92 backdrop-blur-md">
       <div className="mx-auto flex h-[78px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#F2C45A]/85 bg-[#1A0A24] shadow-md">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-[#D49B27]/80 bg-[#2A103D] shadow-sm">
             <Image
               src="/images/marca/logo-elisarte-rock-veludo.jpg"
               alt="Logotipo ElisArte — Bonequinha e Livro"
@@ -37,10 +37,10 @@ export function SiteHeader() {
             />
           </div>
           <div className="leading-tight">
-            <span className="block font-serif text-xl font-bold tracking-tight text-[#FFF7FD]">
+            <span className="block font-serif text-xl font-bold tracking-tight text-[#2D1247]">
               ElisArte
             </span>
-            <span className="block text-[11px] font-semibold tracking-wider text-[#F2C45A] uppercase">
+            <span className="block text-[11px] font-bold tracking-wider text-[#9333EA] uppercase">
               Histórias &amp; Ateliê Afetivo
             </span>
           </div>
@@ -54,7 +54,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={`text-sm font-semibold transition-colors ${
-                  active ? 'text-[#F2C45A]' : 'text-[#E9DBF5] hover:text-[#FF5DA2]'
+                  active ? 'text-[#D62872]' : 'text-[#513B69] hover:text-[#D62872]'
                 }`}
               >
                 {item.label}
@@ -68,14 +68,14 @@ export function SiteHeader() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#F2C45A]/45 bg-white/5 px-4 text-xs font-semibold text-[#FFF7FD] transition-colors hover:border-[#F2C45A] hover:bg-white/10"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#D8C2F0] bg-white px-4 text-xs font-semibold text-[#2D1247] transition-colors hover:border-[#D62872] hover:text-[#D62872]"
           >
-            <MessageCircle className="h-4 w-4 text-[#F2C45A]" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 text-[#D62872]" aria-hidden="true" />
             WhatsApp
           </a>
           <Link
             href="/encomendar"
-            className="inline-flex min-h-[42px] items-center rounded-full bg-[#E12D7A] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#C21F65]"
+            className="inline-flex min-h-[42px] items-center rounded-full bg-[#D62872] px-5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#B31D5D]"
           >
             Criar meu livro
           </Link>
@@ -86,14 +86,14 @@ export function SiteHeader() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuOpen}
-          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#F2C45A]/35 bg-white/5 text-[#FFF7FD] md:hidden"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#E5D7F4] bg-white text-[#2D1247] md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#F2C45A]/25 bg-[#3F1E63] px-4 py-4 md:hidden">
+        <div className="border-t border-[#E5D7F4] bg-[#FAF7FE] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-2" aria-label="Menu mobile">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
@@ -104,8 +104,8 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen(false)}
                   className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold ${
                     active
-                      ? 'bg-[#D62872]/25 text-[#F2C45A]'
-                      : 'text-[#F4EAFB] hover:bg-white/5'
+                      ? 'bg-[#FCE4F0] text-[#D62872]'
+                      : 'text-[#2D1247] hover:bg-[#F1E9FA]'
                   }`}
                 >
                   {item.label}

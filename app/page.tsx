@@ -15,36 +15,36 @@ import { BOOK_EXAMPLES_SHOWCASE, BOOK_PACKS } from '@/lib/catalog';
 export default function HomePage() {
   return (
     <div>
-      {/* Hero — "Era uma vez..." no mesmo roxo luminoso de todo o site */}
-      <section className="relative overflow-hidden py-12 text-[#FAF4FF] sm:py-16">
+      {/* Hero Leve em Lilás Clarinho Quase Branco — "Era uma vez..." */}
+      <section className="relative overflow-hidden py-10 sm:py-16">
         <div
-          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#E12D7A]/20 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#E9D5FF]/55 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#B57BFF]/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FCE4F0]/65 blur-3xl"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F2C45A]/60 bg-[#F2C45A]/15 px-4 py-1.5 text-xs font-bold tracking-wide text-[#F2C45A]">
-              <Cloud className="h-3.5 w-3.5 text-[#FF7EB6]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5D7F4] bg-white px-4 py-1.5 text-xs font-bold tracking-wide text-[#7C3AED] shadow-2xs">
+              <Cloud className="h-3.5 w-3.5 text-[#D62872]" aria-hidden="true" />
               Era uma vez...
             </div>
 
-            <h1 className="font-serif text-4xl leading-[1.14] font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-serif text-4xl leading-[1.14] font-bold tracking-tight text-[#2D1247] sm:text-5xl">
               Aqui criamos{' '}
-              <span className="bg-gradient-to-r from-[#F2C45A] via-[#FF8EC4] to-[#F2C45A] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#9333EA] via-[#D62872] to-[#9333EA] bg-clip-text text-transparent">
                 memórias das suas histórias.
               </span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#EFE3FA] sm:text-lg">
-              Seja muito bem-vindo à <strong className="text-white">ElisArte</strong>! Imagine o seu
-              filho ou filha olhando para as nuvens ao lado do seu melhor amigo pet e descobrindo
-              que{' '}
-              <strong className="text-[#F2C45A]">
+            <p className="max-w-xl text-base leading-relaxed text-[#513B69] sm:text-lg">
+              Seja muito bem-vindo à <strong className="text-[#2D1247]">ElisArte</strong>! Imagine o
+              seu filho ou filha olhando para as nuvens ao lado do seu melhor amigo pet e
+              descobrindo que{' '}
+              <strong className="text-[#2D1247]">
                 eles são os protagonistas de um livro ilustrado único
               </strong>
               , criado com olhar pedagógico, alma artesanal e muita personalidade.
@@ -53,31 +53,31 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/livros"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#E12D7A] px-7 text-sm font-semibold text-white shadow-lg shadow-[#E12D7A]/30 transition-colors hover:bg-[#C21F65]"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#D62872] px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B31D5D]"
               >
                 <BookHeart className="h-4 w-4" aria-hidden="true" />
                 Testar meu livro ao vivo
               </Link>
               <Link
                 href="#packs-livros"
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#F2C45A]/70 bg-white/10 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F2C45A] hover:bg-white/20"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#D8C2F0] bg-white px-7 text-sm font-semibold text-[#2D1247] transition-colors hover:border-[#D62872] hover:text-[#D62872]"
               >
                 Ver Packs Ilustrados
-                <ArrowRight className="h-4 w-4 text-[#F2C45A]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#D62872]" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="flex flex-wrap gap-6 border-t border-white/15 pt-5 text-xs text-[#E4D3F5]">
+            <div className="flex flex-wrap gap-6 border-t border-[#E5D7F4] pt-5 text-xs text-[#7C6596]">
               <div>
-                <strong className="block font-serif text-xl text-[#F2C45A]">Pedagogia</strong>
+                <strong className="block font-serif text-xl text-[#2D1247]">Pedagogia</strong>
                 histórias que acolhem e ensinam
               </div>
               <div>
-                <strong className="block font-serif text-xl text-[#F2C45A]">100% Seu</strong>
+                <strong className="block font-serif text-xl text-[#2D1247]">100% Seu</strong>
                 com nome, criança e pet
               </div>
               <div>
-                <strong className="block font-serif text-xl text-[#F2C45A]">+30 Anos</strong>
+                <strong className="block font-serif text-xl text-[#2D1247]">+30 Anos</strong>
                 de arte autoral feita à mão
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function HomePage() {
 
           {/* Ilustração Principal: "Era uma vez..." */}
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-[#F2C45A]/70 bg-[#3B1D5C] shadow-2xl shadow-black/35">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-[#E5D7F4] bg-white shadow-xl">
               <Image
                 src="/images/livros/hero-era-uma-vez.jpg"
                 alt="Ilustração em aquarela de uma criança deitada com carinho sobre seu pet, olhando para nuvens sonhadoras no céu dourado"
@@ -94,14 +94,14 @@ export default function HomePage() {
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="object-cover"
               />
-              <div className="absolute top-4 left-4 rounded-full border border-[#F2C45A]/75 bg-[#3B1C5C]/90 px-4 py-1.5 font-serif text-sm font-bold text-[#F2C45A] shadow-md backdrop-blur-xs">
+              <div className="absolute top-4 left-4 rounded-full border border-[#E5D7F4] bg-white/95 px-4 py-1.5 font-serif text-sm font-bold text-[#2D1247] shadow-sm backdrop-blur-xs">
                 ✨ Era uma vez...
               </div>
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#F2C45A]/45 bg-[#3B1C5C]/90 px-4 py-3 shadow-lg backdrop-blur-xs">
-                <p className="font-serif text-sm font-bold text-white sm:text-base">
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#E5D7F4] bg-white/95 px-4 py-3 shadow-md backdrop-blur-xs">
+                <p className="font-serif text-sm font-bold text-[#2D1247] sm:text-base">
                   Cada infância merece virar um livro inesquecível
                 </p>
-                <p className="mt-0.5 text-xs text-[#EFE3FA]">
+                <p className="mt-0.5 text-xs text-[#7C6596]">
                   Personalizamos o texto, a dedicatória e as ilustrações com a carinha da criança e
                   do seu pet.
                 </p>
@@ -112,25 +112,25 @@ export default function HomePage() {
       </section>
 
       {/* Exemplos Reais do Trabalho dos Livros */}
-      <section className="border-y border-white/12 bg-[#3E1D61]/45 py-14 sm:py-16">
+      <section className="border-y border-[#E5D7F4] bg-white/75 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C45A]/50 bg-[#F2C45A]/15 px-3.5 py-1 text-xs font-bold text-[#F2C45A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE4F0] px-3.5 py-1 text-xs font-bold text-[#B31D5D]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Veja por dentro do livro
               </span>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl font-bold text-[#2D1247] sm:text-4xl">
                 Exemplos reais do que criamos para você
               </h2>
-              <p className="mt-2 text-base text-[#EBDCFA]">
+              <p className="mt-2 text-base text-[#513B69]">
                 Do primeiro &ldquo;Era uma vez&rdquo; até as páginas bônus para colorir: tudo é
                 pensado com estética de editora autoral e intenção pedagógica.
               </p>
             </div>
             <Link
               href="/livros"
-              className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-full border border-[#F2C45A]/70 bg-white/10 px-5 text-xs font-semibold text-white transition-colors hover:bg-[#E12D7A] hover:border-[#E12D7A] sm:self-auto"
+              className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-full border border-[#D62872] bg-white px-5 text-xs font-semibold text-[#D62872] transition-colors hover:bg-[#D62872] hover:text-white sm:self-auto"
             >
               Folhear livro interativo
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -141,11 +141,11 @@ export default function HomePage() {
             {BOOK_EXAMPLES_SHOWCASE.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-[#F2C45A]/30 bg-[#3A1D5C]/85 shadow-md transition-all hover:-translate-y-0.5 hover:border-[#F2C45A] hover:shadow-xl"
+                className="flex flex-col overflow-hidden rounded-3xl border border-[#E5D7F4] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#D62872]/50 hover:shadow-md"
               >
                 <div
                   className={`relative aspect-[4/3] w-full overflow-hidden ${
-                    item.isColoring ? 'bg-white p-2' : 'bg-[#2E144B]'
+                    item.isColoring ? 'bg-white p-2' : 'bg-[#F5EEFC]'
                   }`}
                 >
                   <Image
@@ -156,21 +156,23 @@ export default function HomePage() {
                     className={item.isColoring ? 'object-contain p-2' : 'object-cover'}
                   />
                   {item.isCover && (
-                    <div className="pointer-events-none absolute inset-x-3 top-3 rounded-xl border border-[#F2C45A]/60 bg-[#3B1C5C]/90 px-2.5 py-1.5 text-center shadow-xs backdrop-blur-xs">
-                      <p className="font-serif text-xs font-bold text-white">Sofia &amp; Pipoca</p>
-                      <p className="text-[10px] font-semibold text-[#F2C45A]">
+                    <div className="pointer-events-none absolute inset-x-3 top-3 rounded-xl border border-[#E5D7F4] bg-white/92 px-2.5 py-1.5 text-center shadow-xs backdrop-blur-xs">
+                      <p className="font-serif text-xs font-bold text-[#2D1247]">
+                        Sofia &amp; Pipoca
+                      </p>
+                      <p className="text-[10px] font-semibold text-[#D62872]">
                         Meu Melhor Amigo Pet
                       </p>
                     </div>
                   )}
-                  <span className="absolute bottom-2.5 left-2.5 rounded-full border border-[#F2C45A]/50 bg-[#3B1C5C]/92 px-2.5 py-0.5 text-[11px] font-bold text-[#F2C45A] shadow-2xs">
+                  <span className="absolute bottom-2.5 left-2.5 rounded-full border border-[#E5D7F4] bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#2D1247] shadow-2xs">
                     {item.tag}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col gap-1.5 p-5">
-                  <h3 className="font-serif text-lg font-bold text-white">{item.title}</h3>
-                  <p className="text-xs leading-relaxed text-[#E7D6F7]">{item.caption}</p>
+                  <h3 className="font-serif text-lg font-bold text-[#2D1247]">{item.title}</h3>
+                  <p className="text-xs leading-relaxed text-[#513B69]">{item.caption}</p>
                 </div>
               </div>
             ))}
@@ -182,14 +184,14 @@ export default function HomePage() {
       <section id="packs-livros" className="scroll-mt-20 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C45A]/50 bg-[#F2C45A]/15 px-3.5 py-1 text-xs font-bold text-[#F2C45A]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D7F4] bg-white px-3.5 py-1 text-xs font-bold text-[#D62872]">
               <BookHeart className="h-3.5 w-3.5" aria-hidden="true" />
               Packs de Livros Ilustrados
             </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold text-[#2D1247] sm:text-4xl">
               Escolha o pack ideal para eternizar essa história
             </h2>
-            <p className="mt-2 text-base text-[#EBDCFA]">
+            <p className="mt-2 text-base text-[#513B69]">
               Temos opções digitais com entrega rápida, livros físicos para guardar na estante e o
               nosso combo afetivo exclusivo com bonequinha feita à mão.
             </p>
@@ -199,11 +201,11 @@ export default function HomePage() {
             {BOOK_PACKS.map((pack) => (
               <div
                 key={pack.id}
-                className={`flex flex-col overflow-hidden rounded-3xl border bg-[#3A1D5C]/90 shadow-lg transition-all hover:shadow-2xl ${
-                  pack.highlight ? 'border-2 border-[#F2C45A]' : 'border-white/20'
+                className={`flex flex-col overflow-hidden rounded-3xl border bg-white shadow-xs transition-shadow hover:shadow-lg ${
+                  pack.highlight ? 'border-2 border-[#D62872]' : 'border-[#E5D7F4]'
                 }`}
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2E144B]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F5EEFC]">
                   <Image
                     src={pack.image}
                     alt={pack.title}
@@ -211,7 +213,7 @@ export default function HomePage() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 left-3 rounded-full border border-[#F2C45A]/65 bg-[#3B1C5C]/92 px-3 py-1 text-xs font-bold text-[#F2C45A] shadow-xs">
+                  <span className="absolute top-3 left-3 rounded-full border border-[#E5D7F4] bg-white/95 px-3 py-1 text-xs font-bold text-[#B31D5D] shadow-xs">
                     {pack.badge}
                   </span>
                 </div>
@@ -219,19 +221,19 @@ export default function HomePage() {
                 <div className="flex flex-1 flex-col justify-between gap-5 p-6">
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-serif text-2xl font-bold text-white">{pack.title}</h3>
-                      <span className="font-serif text-2xl font-bold text-[#F2C45A]">
+                      <h3 className="font-serif text-2xl font-bold text-[#2D1247]">{pack.title}</h3>
+                      <span className="font-serif text-2xl font-bold text-[#D62872]">
                         {pack.priceLabel}
                       </span>
                     </div>
-                    <p className="text-sm text-[#EFE3FA]">{pack.subtitle}</p>
-                    <p className="text-xs font-semibold text-[#FF8EC4]">{pack.deliveryLabel}</p>
+                    <p className="text-sm text-[#513B69]">{pack.subtitle}</p>
+                    <p className="text-xs font-semibold text-[#7C3AED]">{pack.deliveryLabel}</p>
 
-                    <ul className="space-y-2 border-t border-white/15 pt-3 text-sm text-[#EFE3FA]">
+                    <ul className="space-y-2 border-t border-[#E5D7F4] pt-3 text-sm text-[#513B69]">
                       {pack.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#F2C45A]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#D62872]"
                             aria-hidden="true"
                           />
                           <span>{feat}</span>
@@ -244,8 +246,8 @@ export default function HomePage() {
                     href={`/encomendar?produto=${pack.productType}&formato=${pack.formatType}`}
                     className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors ${
                       pack.highlight
-                        ? 'bg-[#E12D7A] text-white shadow-md hover:bg-[#C21F65]'
-                        : 'border border-[#F2C45A]/70 bg-white/10 text-white hover:border-[#E12D7A] hover:bg-[#E12D7A]'
+                        ? 'bg-[#D62872] text-white hover:bg-[#B31D5D]'
+                        : 'border border-[#D62872] bg-white text-[#D62872] hover:bg-[#D62872] hover:text-white'
                     }`}
                   >
                     <Heart className="h-4 w-4" aria-hidden="true" />
@@ -259,42 +261,42 @@ export default function HomePage() {
       </section>
 
       {/* Nossa História + Vídeo + Link para a Galeria Artesanal */}
-      <section className="border-t border-white/12 bg-[#3E1D61]/45 py-14 sm:py-16">
+      <section className="border-t border-[#E5D7F4] bg-white/75 py-14 sm:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C45A]/50 bg-[#F2C45A]/15 px-3.5 py-1 text-xs font-bold text-[#F2C45A]">
-              <GraduationCap className="h-3.5 w-3.5 text-[#F2C45A]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF5DF] px-3.5 py-1 text-xs font-bold text-[#9A6E12]">
+              <GraduationCap className="h-3.5 w-3.5 text-[#D49B27]" aria-hidden="true" />
               Pedagogia, Tradição &amp; Personalidade
             </span>
-            <h2 className="font-serif text-3xl font-bold text-white">
+            <h2 className="font-serif text-3xl font-bold text-[#2D1247]">
               Por trás de cada página existe alma, afeto e atitude
             </h2>
-            <p className="text-base leading-relaxed text-[#EFE3FA]">
-              Sou <strong className="text-white">Elisama Alves</strong>, pedagoga, ilustradora e
-              artesã. A <strong className="text-[#F2C45A]">ElisArte</strong> nasceu de mais de 30
+            <p className="text-base leading-relaxed text-[#513B69]">
+              Sou <strong className="text-[#2D1247]">Elisama Alves</strong>, pedagoga, ilustradora
+              e artesã. A <strong className="text-[#2D1247]">ElisArte</strong> nasceu de mais de 30
               anos de tradição familiar criando bonecas de pano, feltro, cenografia e pinturas — e
               hoje une esse universo autoral cheio de personalidade à criação de{' '}
-              <strong className="text-white">livros infantis personalizados</strong> que eternizam a
-              infância.
+              <strong className="text-[#2D1247]">livros infantis personalizados</strong> que
+              eternizam a infância.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/galeria"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#F2C45A]/70 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:border-[#F2C45A] hover:bg-white/20"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D8C2F0] bg-white px-5 text-sm font-semibold text-[#2D1247] transition-colors hover:border-[#D62872] hover:text-[#D62872]"
               >
-                <Palette className="h-4 w-4 text-[#F2C45A]" aria-hidden="true" />
+                <Palette className="h-4 w-4 text-[#D62872]" aria-hidden="true" />
                 Ver galeria de bonecas e pinturas
               </Link>
               <Link
                 href="/encomendar"
-                className="inline-flex min-h-[44px] items-center rounded-full bg-[#E12D7A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#C21F65]"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-[#D62872] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#B31D5D]"
               >
                 Personalizar minha história
               </Link>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border-2 border-[#F2C45A]/55 bg-[#2E144B] shadow-xl">
+          <div className="overflow-hidden rounded-3xl border border-[#E5D7F4] bg-white shadow-md">
             <video
               controls
               playsInline
@@ -305,7 +307,7 @@ export default function HomePage() {
               <source src="/video/historia-elisarte.mp4" type="video/mp4" />
               Seu navegador não suporta a reprodução de vídeo.
             </video>
-            <div className="bg-[#361857] px-5 py-3 text-xs text-[#E7D6F7]">
+            <div className="bg-[#FAF7FE] px-5 py-3 text-xs text-[#7C6596]">
               Uma história sobre afeto, infância e lembranças que atravessam gerações.
             </div>
           </div>

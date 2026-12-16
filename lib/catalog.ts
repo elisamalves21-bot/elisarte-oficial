@@ -231,13 +231,6 @@ export const GALLERY_PIECES: GalleryPiece[] = [
     description: 'Modelagem artesanal em feltro ideal para decoração infantil e presentes.',
   },
   {
-    id: 'pano-feltro',
-    title: 'Coleção Pano & Feltro',
-    category: 'Feltro',
-    image: '/images/galeria-hd/portfolio-pano-feltro-hd.jpg',
-    description: 'Peças lúdicas para quarto infantil, pedagogia e contação de histórias.',
-  },
-  {
     id: 'cenografia-cordel',
     title: 'Cenografia Cultural — Cordel',
     category: 'Cenografia',

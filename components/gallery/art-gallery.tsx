@@ -69,8 +69,8 @@ export function ArtGallery() {
               onClick={() => handleSelectCategory(category)}
               className={`min-h-[40px] cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-[#F2C45A] bg-[#E12D7A] text-white shadow-sm'
-                  : 'border-white/20 bg-white/10 text-[#F4E9FF] hover:border-[#F2C45A]/70 hover:bg-white/15'
+                  ? 'border-[#D62872] bg-[#D62872] text-white shadow-xs'
+                  : 'border-[#E5D7F4] bg-white text-[#513B69] hover:border-[#D62872] hover:text-[#D62872]'
               }`}
             >
               {category}
@@ -79,10 +79,10 @@ export function ArtGallery() {
         })}
       </div>
 
-      {/* Carrossel destaque — foto 100% inteira (sem cortes!) + fundo desfocado de estúdio */}
-      <div className="overflow-hidden rounded-3xl border border-[#F2C45A]/35 bg-[#3A1D5C]/90 shadow-xl backdrop-blur-xs">
+      {/* Carrossel destaque — foto 100% inteira (sem cortes!) em fundo suave clarinho */}
+      <div className="overflow-hidden rounded-3xl border border-[#E5D7F4] bg-white shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2D1449] lg:aspect-[16/11]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EEFC] lg:aspect-[16/11]">
             {/* Fundo suave desfocado para preencher as laterais com elegância */}
             <Image
               src={activePiece.image}
@@ -90,10 +90,10 @@ export function ArtGallery() {
               aria-hidden="true"
               fill
               sizes="(max-width: 1024px) 100vw, 65vw"
-              className="scale-110 object-cover opacity-35 blur-2xl"
+              className="scale-110 object-cover opacity-25 blur-2xl"
             />
 
-            {/* Foto real em HD encaixada inteira dentro do quadro, sem cortar nenhum detalhe */}
+            {/* Foto real em HD encaixada inteira dentro do quadro */}
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
@@ -106,7 +106,7 @@ export function ArtGallery() {
                   alt={`${activePiece.title} — ${activePiece.category} ElisArte`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 65vw"
-                  className="object-contain drop-shadow-xl transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.02]"
                   priority
                 />
               </div>
@@ -116,15 +116,15 @@ export function ArtGallery() {
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#F2C45A]/60 bg-[#2A1144]/90 px-3 py-1.5 text-xs font-semibold text-[#F2C45A] shadow-md transition-colors hover:bg-[#E12D7A] hover:text-white cursor-pointer"
+              className="absolute top-3 right-3 z-20 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5D7F4] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#2D1247] shadow-sm transition-colors hover:border-[#D62872] hover:bg-[#D62872] hover:text-white"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               Ampliar
             </button>
 
             {/* Selo do novo logotipo ElisArte no canto inferior direito */}
-            <div className="pointer-events-none absolute right-3 bottom-3 z-20 flex items-center gap-2 rounded-full border border-[#F2C45A]/60 bg-[#2A1144]/90 px-3 py-1.5 shadow-sm backdrop-blur-xs">
-              <div className="relative h-6 w-6 overflow-hidden rounded-full border border-[#F2C45A]">
+            <div className="pointer-events-none absolute right-3 bottom-3 z-20 flex items-center gap-2 rounded-full border border-[#E5D7F4] bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-xs">
+              <div className="relative h-6 w-6 overflow-hidden rounded-full border border-[#D49B27]">
                 <Image
                   src="/images/marca/logo-elisarte-rock-veludo.jpg"
                   alt=""
@@ -133,7 +133,7 @@ export function ArtGallery() {
                   className="scale-[1.12] object-cover"
                 />
               </div>
-              <span className="font-serif text-xs font-bold text-[#F2C45A]">ElisArte</span>
+              <span className="font-serif text-xs font-bold text-[#2D1247]">ElisArte</span>
             </div>
 
             {/* Setas */}
@@ -141,7 +141,7 @@ export function ArtGallery() {
               type="button"
               onClick={handlePrev}
               aria-label="Foto anterior"
-              className="absolute top-1/2 left-3 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F2C45A]/50 bg-[#2A1144]/90 text-[#FFF7FD] shadow-md transition-colors hover:bg-[#E12D7A]"
+              className="absolute top-1/2 left-3 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E5D7F4] bg-white/95 text-[#2D1247] shadow-md transition-colors hover:bg-[#D62872] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -149,7 +149,7 @@ export function ArtGallery() {
               type="button"
               onClick={handleNext}
               aria-label="Próxima foto"
-              className="absolute top-1/2 right-3 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#F2C45A]/50 bg-[#2A1144]/90 text-[#FFF7FD] shadow-md transition-colors hover:bg-[#E12D7A]"
+              className="absolute top-1/2 right-3 z-20 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E5D7F4] bg-white/95 text-[#2D1247] shadow-md transition-colors hover:bg-[#D62872] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -157,20 +157,20 @@ export function ArtGallery() {
 
           <div className="flex flex-col justify-between gap-5 p-6 sm:p-8">
             <div className="space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C45A]/45 bg-[#F2C45A]/15 px-3 py-1 text-xs font-semibold text-[#F2C45A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#F2C45A]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE4F0] px-3 py-1 text-xs font-bold text-[#B31D5D]">
+                <Sparkles className="h-3.5 w-3.5 text-[#D62872]" aria-hidden="true" />
                 {activePiece.category} • {safeIndex + 1}/{items.length}
               </span>
-              <h2 className="font-serif text-2xl font-bold text-white">{activePiece.title}</h2>
-              <p className="text-sm leading-relaxed text-[#EBDCFA]">{activePiece.description}</p>
-              <p className="text-xs text-[#D5BEEB]">
+              <h2 className="font-serif text-2xl font-bold text-[#2D1247]">{activePiece.title}</h2>
+              <p className="text-sm leading-relaxed text-[#513B69]">{activePiece.description}</p>
+              <p className="text-xs text-[#7C6596]">
                 Toque na foto para abrir em tela cheia e ver cada detalhe de perto.
               </p>
             </div>
 
             <Link
               href="/encomendar?produto=boneca_personalizada"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#E12D7A] px-5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#C21F65]"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#D62872] px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#B31D5D]"
             >
               Encomendar peça personalizada
             </Link>
@@ -187,36 +187,34 @@ export function ArtGallery() {
               key={piece.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group overflow-hidden rounded-2xl border-2 bg-[#3A1D5C]/90 text-left transition-all cursor-pointer ${
+              className={`group cursor-pointer overflow-hidden rounded-2xl border-2 bg-white text-left transition-all ${
                 isCurrent
-                  ? 'border-[#F2C45A] shadow-lg shadow-[#F2C45A]/20'
-                  : 'border-white/15 hover:border-[#F2C45A]/60'
+                  ? 'border-[#D62872] shadow-md'
+                  : 'border-[#E5D7F4] hover:border-[#9333EA]'
               }`}
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-[#2D1449] p-2">
-                {/* Fundo desfocado sutil preenchendo o quadradinho */}
+              <div className="relative aspect-square w-full overflow-hidden bg-[#F5EEFC] p-2">
                 <Image
                   src={piece.image}
                   alt=""
                   aria-hidden="true"
                   fill
                   sizes="(max-width: 640px) 50vw, 25vw"
-                  className="scale-110 object-cover opacity-30 blur-lg"
+                  className="scale-110 object-cover opacity-20 blur-lg"
                 />
-                {/* Foto inteira centralizada no quadradinho */}
                 <div className="relative z-10 h-full w-full">
                   <Image
                     src={piece.image}
                     alt={piece.title}
                     fill
                     sizes="(max-width: 640px) 50vw, 25vw"
-                    className="object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+                    className="object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
               </div>
               <div className="p-3">
-                <p className="truncate text-xs font-bold text-white">{piece.title}</p>
-                <p className="truncate text-[11px] text-[#F2C45A]">{piece.category}</p>
+                <p className="truncate text-xs font-bold text-[#2D1247]">{piece.title}</p>
+                <p className="truncate text-[11px] font-medium text-[#7C3AED]">{piece.category}</p>
               </div>
             </button>
           );
@@ -229,14 +227,14 @@ export function ArtGallery() {
           role="dialog"
           aria-modal="true"
           aria-label={activePiece.title}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#19092B]/95 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2D1247]/90 p-4 backdrop-blur-md"
           onClick={() => setLightboxOpen(false)}
         >
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Fechar visualização"
-            className="absolute top-4 right-4 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F2C45A]/50 bg-[#3A1D5C] text-white hover:bg-[#E12D7A]"
+            className="absolute top-4 right-4 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/15 text-white hover:bg-[#D62872]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -249,7 +247,7 @@ export function ArtGallery() {
               type="button"
               onClick={handlePrev}
               aria-label="Foto anterior"
-              className="absolute left-2 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F2C45A]/50 bg-[#3A1D5C]/90 text-white hover:bg-[#E12D7A]"
+              className="absolute left-2 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/15 text-white hover:bg-[#D62872]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -268,7 +266,7 @@ export function ArtGallery() {
               type="button"
               onClick={handleNext}
               aria-label="Próxima foto"
-              className="absolute right-2 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F2C45A]/50 bg-[#3A1D5C]/90 text-white hover:bg-[#E12D7A]"
+              className="absolute right-2 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/15 text-white hover:bg-[#D62872]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -276,7 +274,7 @@ export function ArtGallery() {
 
           <div className="mt-4 max-w-xl text-center">
             <p className="font-serif text-lg font-bold text-[#F2C45A]">{activePiece.title}</p>
-            <p className="mt-1 text-xs text-[#EBDCFA]">{activePiece.description}</p>
+            <p className="mt-1 text-xs text-[#F3E9FF]">{activePiece.description}</p>
           </div>
         </div>
       )}

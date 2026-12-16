@@ -12,10 +12,10 @@ export default function OrderPage() {
   return (
     <section className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="font-serif text-3xl font-bold text-white sm:text-5xl">
+        <h1 className="font-serif text-3xl font-bold text-[#2D1247] sm:text-5xl">
           Faça sua encomenda
         </h1>
-        <p className="mt-2 text-base text-[#EBDCFA]">
+        <p className="mt-2 text-base text-[#513B69]">
           Preencha com carinho os detalhes da criança, do pet ou da peça desejada. Assim que
           enviar, combinamos a prévia e o prazo pelo WhatsApp!
         </p>
@@ -23,7 +23,7 @@ export default function OrderPage() {
 
       <Suspense
         fallback={
-          <div className="mx-auto max-w-3xl rounded-3xl border border-[#F2C45A]/35 bg-[#3A1D5C]/90 p-8 text-center text-sm text-[#EBDCFA]">
+          <div className="mx-auto max-w-3xl rounded-3xl border border-[#E5D7F4] bg-white p-8 text-center text-sm text-[#7C6596]">
             Carregando formulário de encomenda...
           </div>
         }
