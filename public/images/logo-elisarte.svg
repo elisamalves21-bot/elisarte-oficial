@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Logotipo ElisArte: união das letras E e A formando o rosto de uma boneca de pano">
+  <defs>
+    <radialGradient id="medallionBg" cx="46%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#6c347f"/>
+      <stop offset="58%" stop-color="#4c1f5c"/>
+      <stop offset="100%" stop-color="#31113d"/>
+    </radialGradient>
+    <linearGradient id="goldMain" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="32%" stop-color="#e5c369"/>
+      <stop offset="68%" stop-color="#f7e3a4"/>
+      <stop offset="100%" stop-color="#b88d32"/>
+    </linearGradient>
+    <linearGradient id="hairFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e74b8" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#5e2b6e" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e4b7d6" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#e4b7d6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="goldGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#22092b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Medallion Background (Plum Velvet) -->
+  <rect width="400" height="400" fill="url(#medallionBg)"/>
+
+  <!-- Fine Ornamental Rings (Cloth-Doll Stitch Ring + Gold Border) -->
+  <circle cx="200" cy="200" r="186" fill="none" stroke="url(#goldMain)" stroke-width="2.8" opacity="0.92"/>
+  <circle cx="200" cy="200" r="175" fill="none" stroke="#e4d4f0" stroke-width="1.3" stroke-dasharray="5 6" opacity="0.55"/>
+
+  <!-- Subtle Sparkles -->
+  <g fill="url(#goldMain)" opacity="0.9">
+    <polygon points="200,26 203,33 210,36 203,39 200,46 197,39 190,36 197,33"/>
+    <circle cx="315" cy="112" r="2.6"/>
+    <circle cx="332" cy="138" r="1.8"/>
+    <circle cx="98" cy="126" r="2"/>
+  </g>
+
+  <!-- Main Logo Group: Exact union of lowercase "e" + capital "A" forming a cloth doll face -->
+  <g filter="url(#goldGlow)" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Soft lavender-plum fill inside the bangs (upper loop of 'e' / upper triangle of 'A') -->
+    <path d="M 118 196 C 122 128 182 80 264 78 L 258 196 Z" fill="url(#hairFill)"/>
+
+    <!-- Subtle delicate hair-strand lines inside the bangs -->
+    <path d="M 152 194 C 158 148 192 104 246 86" fill="none" stroke="url(#goldMain)" stroke-width="1.4" opacity="0.45"/>
+    <path d="M 188 194 C 194 152 214 114 252 90" fill="none" stroke="url(#goldMain)" stroke-width="1.4" opacity="0.4"/>
+    <path d="M 224 194 C 228 156 240 122 256 96" fill="none" stroke="url(#goldMain)" stroke-width="1.4" opacity="0.36"/>
+
+    <!-- Long flowing hair strand on the left (forming the graceful left leg of the 'A') -->
+    <path d="M 264 78 C 188 80 120 122 96 202 C 82 248 76 292 66 334"
+          fill="none" stroke="url(#goldMain)" stroke-width="7.5"/>
+    <!-- Delicate companion hair curl -->
+    <path d="M 110 176 C 95 224 92 272 86 314"
+          fill="none" stroke="#e5d5f2" stroke-width="2.2" opacity="0.62"/>
+
+    <!-- Main unified 'e' & 'A' outline -->
+    <path d="M 264 78
+             L 258 196
+             L 118 196
+             C 118 130 182 80 264 78 Z"
+          fill="none" stroke="url(#goldMain)" stroke-width="7"/>
+
+    <!-- Lower curve of the 'e' forming the sweet rounded doll face & chin -->
+    <path d="M 118 196
+             C 118 274 176 318 248 312
+             C 278 309 302 296 318 282"
+          fill="none" stroke="url(#goldMain)" stroke-width="7.2"/>
+
+    <!-- Delicate Cloth-Doll Hair Bow Accent -->
+    <g transform="translate(263, 79) rotate(14)">
+      <path d="M -2 -2 C -22 -18 -30 4 -6 6 Z" fill="#b993d6" stroke="url(#goldMain)" stroke-width="2.6"/>
+      <path d="M 2 -2 C 24 -18 32 4 6 6 Z" fill="#b993d6" stroke="url(#goldMain)" stroke-width="2.6"/>
+      <circle cx="0" cy="2" r="5.5" fill="url(#goldMain)"/>
+    </g>
+
+    <!-- Rag-Doll Face Details inside the open curve of the 'e' -->
+    <ellipse cx="176" cy="260" rx="18" ry="11" fill="url(#blush)"/>
+
+    <!-- Eyebrow -->
+    <path d="M 180 218 Q 201 208 222 215" fill="none" stroke="url(#goldMain)" stroke-width="4.2"/>
+
+    <!-- Cloth-doll expressive eye -->
+    <g transform="translate(203, 236)">
+      <ellipse cx="0" cy="0" rx="14" ry="10.5" fill="#3a1647" stroke="url(#goldMain)" stroke-width="4.2"/>
+      <ellipse cx="1" cy="0.5" rx="7" ry="6.5" fill="url(#goldMain)"/>
+      <circle cx="-2.5" cy="-2" r="2.4" fill="#2c0f38"/>
+      <circle cx="3" cy="-2.5" r="2.1" fill="#fffaf0"/>
+      <path d="M -13 -4 L -19 -8" stroke="url(#goldMain)" stroke-width="2.4"/>
+      <path d="M 13 -4 L 19 -8" stroke="url(#goldMain)" stroke-width="2.4"/>
+    </g>
+
+    <!-- Cute little curved nose -->
+    <path d="M 244 236 C 253 242 252 251 242 254" fill="none" stroke="url(#goldMain)" stroke-width="4"/>
+
+    <!-- Sweet cloth-doll stitched smile -->
+    <path d="M 218 271 C 236 285 262 282 276 264" fill="none" stroke="url(#goldMain)" stroke-width="4.4"/>
+    <circle cx="215" cy="269" r="2.2" fill="url(#goldMain)"/>
+    <circle cx="278" cy="262" r="2.2" fill="url(#goldMain)"/>
+  </g>
+</svg>

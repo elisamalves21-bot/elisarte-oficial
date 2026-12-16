@@ -1,0 +1,26 @@
+import type { Metadata } from 'next';
+import { ArtGallery } from '@/components/gallery/art-gallery';
+
+export const metadata: Metadata = {
+  title: 'Galeria de Trabalhos Reais | ElisArte',
+  description:
+    'Explore o carrossel com fotos reais de bonecas de pano, feltro, cenografia e pinturas artísticas feitas pelo ateliê ElisArte.',
+};
+
+export default function GalleryPage() {
+  return (
+    <section className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
+      <div className="max-w-2xl space-y-2">
+        <h1 className="font-serif text-3xl font-bold text-[#2F2420] sm:text-5xl">
+          Galeria do Ateliê
+        </h1>
+        <p className="text-base text-[#5A4942]">
+          Trabalhos reais em bonecas de pano, feltro, cenografia e pintura artística — cada peça
+          carrega afeto e acabamento artesanal.
+        </p>
+      </div>
+
+      <ArtGallery />
+    </section>
+  );
+}

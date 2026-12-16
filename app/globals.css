@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FDF8F3;
+  --bg-alt: #F7ECE2;
+  --card: #FFFFFF;
+  --ink: #2F2420;
+  --body: #5A4942;
+  --muted: #847067;
+  --border: #E9D9CC;
+  --primary: #C86D51;
+  --primary-hover: #AE573D;
+  --rose-soft: #F4DDD5;
+  --gold: #D4A359;
+  --gold-soft: #FBF3E4;
+  --sage: #5E7E6C;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
