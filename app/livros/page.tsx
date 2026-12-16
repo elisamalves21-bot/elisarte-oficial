@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Sparkles } from 'lucide-react';
 import { InteractiveBookPreview } from '@/components/books/interactive-book-preview';
-import { BOOK_PRICING_TIERS } from '@/lib/catalog';
+import { BOOK_PACKS } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Livros Infantis Personalizados | ElisArte',
+  title: 'Livros Infantis Personalizados & Packs | ElisArte',
   description:
     'Crie um livro infantil personalizado com o nome da criança e seu melhor amigo pet, escrito com olhar pedagógico pela ElisArte.',
 };
@@ -24,66 +25,81 @@ export default function BooksPage() {
         <p className="text-base leading-relaxed text-[#5A4942]">
           Começando pela nossa linha inaugural <strong>&ldquo;Meu Melhor Amigo Pet&rdquo;</strong>:
           cada livro incentiva o prazer pela leitura, a autoestima e o respeito pelos animais, com
-          o nome, a dedicação da família e páginas exclusivas para colorir.
+          ilustrações em aquarela, dedicatória da família e páginas exclusivas para colorir.
         </p>
       </div>
 
       <InteractiveBookPreview />
 
-      {/* Formatos e valores */}
+      {/* Packs ilustrados */}
       <div className="space-y-6">
         <div className="max-w-2xl">
           <h2 className="font-serif text-2xl font-bold text-[#2F2420] sm:text-3xl">
-            Escolha o formato ideal para presentear
+            Packs de Livros Ilustrados
           </h2>
           <p className="mt-1 text-sm text-[#847067]">
-            Você envia os detalhes pelo formulário do site e acompanhamos tudo com carinho pelo
-            WhatsApp.
+            Escolha o pack ideal, envie os detalhes no formulário e acompanhe tudo pelo WhatsApp.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {BOOK_PRICING_TIERS.map((tier) => (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {BOOK_PACKS.map((pack) => (
             <div
-              key={tier.id}
-              className={`flex flex-col justify-between rounded-3xl border p-6 ${
-                tier.highlight
-                  ? 'border-2 border-[#C86D51] bg-white shadow-lg'
-                  : 'border-[#E9D9CC] bg-white shadow-xs'
+              key={pack.id}
+              className={`flex flex-col overflow-hidden rounded-3xl border bg-white ${
+                pack.highlight
+                  ? 'border-2 border-[#C86D51] shadow-lg'
+                  : 'border-[#E9D9CC] shadow-xs'
               }`}
             >
-              <div className="space-y-4">
-                <span className="inline-block rounded-full bg-[#F4DDD5] px-3 py-1 text-xs font-bold text-[#AE573D]">
-                  {tier.badge}
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#FDF8F3]">
+                <Image
+                  src={pack.image}
+                  alt={pack.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#AE573D]">
+                  {pack.badge}
                 </span>
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-[#2F2420]">{tier.title}</h3>
-                  <p className="mt-2 font-serif text-2xl font-bold text-[#C86D51]">
-                    {tier.priceLabel}
-                  </p>
-                  <p className="text-xs text-[#847067]">{tier.deliveryLabel}</p>
-                </div>
-
-                <ul className="space-y-2.5 border-t border-[#E9D9CC] pt-4 text-sm text-[#5A4942]">
-                  {tier.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#5E7E6C]" aria-hidden="true" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <Link
-                href={`/encomendar?produto=${tier.productType}&formato=${tier.formatType}`}
-                className={`mt-6 inline-flex min-h-[46px] items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors ${
-                  tier.highlight
-                    ? 'bg-[#C86D51] text-white hover:bg-[#AE573D]'
-                    : 'border border-[#C86D51] text-[#C86D51] hover:bg-[#C86D51] hover:text-white'
-                }`}
-              >
-                Encomendar agora
-              </Link>
+              <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-serif text-xl font-bold text-[#2F2420]">{pack.title}</h3>
+                    <p className="font-serif text-2xl font-bold text-[#C86D51]">
+                      {pack.priceLabel}
+                    </p>
+                  </div>
+                  <p className="text-sm text-[#5A4942]">{pack.subtitle}</p>
+                  <p className="text-xs font-semibold text-[#847067]">{pack.deliveryLabel}</p>
+
+                  <ul className="space-y-2 border-t border-[#E9D9CC] pt-3 text-sm text-[#5A4942]">
+                    {pack.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#5E7E6C]"
+                          aria-hidden="true"
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={`/encomendar?produto=${pack.productType}&formato=${pack.formatType}`}
+                  className={`mt-2 inline-flex min-h-[46px] items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors ${
+                    pack.highlight
+                      ? 'bg-[#C86D51] text-white hover:bg-[#AE573D]'
+                      : 'border border-[#C86D51] text-[#C86D51] hover:bg-[#C86D51] hover:text-white'
+                  }`}
+                >
+                  Encomendar este Pack
+                </Link>
+              </div>
             </div>
           ))}
         </div>

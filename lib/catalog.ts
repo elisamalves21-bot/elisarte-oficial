@@ -13,111 +13,182 @@ export interface BookPreviewPage {
   title: string;
   body: string;
   pedagogicalNote: string;
-  illustrationKind: 'cover' | 'meeting' | 'adventure' | 'care' | 'bedtime' | 'coloring';
+  image: string;
+  imageAlt: string;
+  isCover?: boolean;
+  isColoring?: boolean;
 }
 
 export const BEST_FRIEND_BOOK_PREVIEW: BookPreviewPage[] = [
   {
     pageNumber: 1,
     title: '[Nome] e as Aventuras com [Pet]',
-    body: 'Uma história única criada especialmente para [Nome], com dedicatória carinhosa de quem te ama muito.',
-    pedagogicalNote: 'Capa personalizada com o nome, a carinha da criança e seu melhor amigo pet.',
-    illustrationKind: 'cover',
+    body: 'Era uma vez uma amizade tão bonita que merecia virar livro! Criado com carinho especialmente para [Nome], com dedicatória da família.',
+    pedagogicalNote: 'Capa personalizada em aquarela com o nome, a carinha da criança e seu melhor amigo pet.',
+    image: '/images/livros/exemplo-capa-pet.jpg',
+    imageAlt: 'Exemplo de capa ilustrada em aquarela de criança abraçada ao seu cachorrinho no jardim',
+    isCover: true,
   },
   {
     pageNumber: 2,
-    title: 'O Começo de uma Grande Amizade',
-    body: 'Em uma manhã ensolarada, [Nome] descobriu que ter [Pet] por perto transformava qualquer dia comum em uma festa cheia de descobertas.',
-    pedagogicalNote: 'Estimula o vínculo afetivo, a imaginação e o gosto pela leitura compartilhada.',
-    illustrationKind: 'meeting',
+    title: 'Sonhando Olhando para as Nuvens',
+    body: 'Numa tarde dourada, [Nome] se deitou bem juntinho de [Pet] no gramado macio. Olhando para as nuvens, imaginaram castelos, estrelas e mil viagens juntos.',
+    pedagogicalNote: 'Estimula a imaginação criativa, o vínculo afetivo e o gosto pela leitura compartilhada.',
+    image: '/images/livros/hero-era-uma-vez.jpg',
+    imageAlt: 'Ilustração em aquarela de criança deitada sobre seu pet olhando para as nuvens no céu dourado',
   },
   {
     pageNumber: 3,
     title: 'O Jardim das Pegadas Mágicas',
-    body: 'Juntos, [Nome] e [Pet] seguiram trilhas de folhas coloridas, aprenderam a ouvir com calma e descobriram que coragem cresce quando caminhamos juntos.',
-    pedagogicalNote: 'Desenvolve autoconfiança, curiosidade e vocabulário emocional.',
-    illustrationKind: 'adventure',
+    body: 'Seguindo pegadinhas brilhantes entre as flores, [Nome] e [Pet] descobriram que a coragem fica bem maior quando caminhamos ao lado de quem amamos.',
+    pedagogicalNote: 'Desenvolve autoconfiança, curiosidade e vocabulário emocional na primeira infância.',
+    image: '/images/livros/exemplo-pagina-jardim.jpg',
+    imageAlt: 'Ilustração em aquarela de criança e cachorrinho seguindo pegadas douradas em um jardim mágico',
   },
   {
     pageNumber: 4,
-    title: 'Cuidar é uma Forma de Amar',
-    body: '[Nome] lembrou de colocar água fresquinha, dar carinho suave e respeitar o tempo de descanso de [Pet]. Afinal, todo amigo merece cuidado todos os dias!',
-    pedagogicalNote: 'Ensina empatia, responsabilidade e respeito pelos animais desde a infância.',
-    illustrationKind: 'care',
+    title: 'Um Abraço que Atravessa o Tempo',
+    body: 'Entre brincadeiras, histórias e carinho, [Nome] aprendeu que cuidar de [Pet] todos os dias é uma das formas mais bonitas de amar.',
+    pedagogicalNote: 'Trabalha empatia, cuidado responsável com animais e senso de pertencimento.',
+    image: '/images/livros/exemplo-combo-carinho.jpg',
+    imageAlt: 'Cena afetuosa ilustrada de carinho e brincadeira na infância',
   },
   {
     pageNumber: 5,
-    title: 'Boa Noite, Meu Melhor Amigo',
-    body: 'Quando as estrelas acenderam no céu, [Nome] abraçou [Pet] bem quentinho, sabendo que amanhã teria mais uma história linda esperando pelos dois.',
-    pedagogicalNote: 'Ideal para o ritual tranquilo de leitura antes de dormir em família.',
-    illustrationKind: 'bedtime',
-  },
-  {
-    pageNumber: 6,
-    title: 'Bônus: Páginas para Colorir!',
-    body: 'Acompanha 2 páginas exclusivas em traço limpo com [Nome] e [Pet] para a criança colorir e exercitar a coordenação motora!',
-    pedagogicalNote: 'Trabalha coordenação motora fina, criatividade e autonomia.',
-    illustrationKind: 'coloring',
+    title: 'Bônus: Páginas Exclusivas para Colorir!',
+    body: 'Ao final da história, [Nome] ganha páginas em traço limpo para pintar com lápis de cor e giz de cera, soltando toda a criatividade!',
+    pedagogicalNote: 'Exercita coordenação motora fina, concentração e autonomia artística.',
+    image: '/images/livros/exemplo-pagina-colorir.svg',
+    imageAlt: 'Exemplo de página para colorir em traço preto e branco de criança abraçando seu cachorrinho',
+    isColoring: true,
   },
 ];
 
-export interface PricingTier {
+export interface BookExampleShowcase {
+  id: string;
+  tag: string;
+  title: string;
+  caption: string;
+  image: string;
+  isCover?: boolean;
+  isColoring?: boolean;
+}
+
+export const BOOK_EXAMPLES_SHOWCASE: BookExampleShowcase[] = [
+  {
+    id: 'ex-capa',
+    tag: 'Exemplo de Capa',
+    title: 'Capa Personalizada em Aquarela',
+    caption: 'A criança e o pet estampam a capa com o nome em destaque e dedicatória especial.',
+    image: '/images/livros/exemplo-capa-pet.jpg',
+    isCover: true,
+  },
+  {
+    id: 'ex-jardim',
+    tag: 'Página Ilustrada',
+    title: 'Cenários Encantadores',
+    caption: 'Ilustrações suaves em estilo livro infantil clássico, pensadas para encantar cada leitura.',
+    image: '/images/livros/exemplo-pagina-jardim.jpg',
+  },
+  {
+    id: 'ex-nuvens',
+    tag: 'Página de Abertura',
+    title: 'Clima "Era uma vez..."',
+    caption: 'Histórias com olhar pedagógico que acolhem emoções, imaginação e amor pelos animais.',
+    image: '/images/livros/hero-era-uma-vez.jpg',
+  },
+  {
+    id: 'ex-colorir',
+    tag: 'Bônus Pedagógico',
+    title: 'Páginas Prontas para Colorir',
+    caption: 'Desenhos limpos em preto e branco com os personagens da história para a criança pintar.',
+    image: '/images/livros/exemplo-pagina-colorir.svg',
+    isColoring: true,
+  },
+];
+
+export interface BookPack {
   id: string;
   productType: 'livro_pet' | 'combo_livro_boneca' | 'boneca_personalizada';
   formatType: 'digital_pdf' | 'impresso' | 'combo_especial' | 'fisico_artesanal';
   badge: string;
   title: string;
+  subtitle: string;
   priceLabel: string;
   deliveryLabel: string;
+  image: string;
   highlight?: boolean;
   features: string[];
 }
 
-export const BOOK_PRICING_TIERS: PricingTier[] = [
+export const BOOK_PACKS: BookPack[] = [
   {
-    id: 'livro-digital',
+    id: 'pack-digital',
     productType: 'livro_pet',
     formatType: 'digital_pdf',
-    badge: 'Mais rápido',
-    title: 'Livro Personalizado Digital (PDF)',
-    priceLabel: 'A partir de R$ 59',
+    badge: 'Mais escolhido',
+    title: 'Pack Digital — Melhor Amigo Pet',
+    subtitle: 'Ideal para receber rapidinho e ler no tablet ou imprimir em casa.',
+    priceLabel: 'R$ 59',
     deliveryLabel: 'Entrega em 24h a 48h',
+    image: '/images/livros/exemplo-capa-pet.jpg',
     features: [
       '12 páginas ilustradas com a criança e seu pet',
       'Dedicatória personalizada na abertura',
-      'PDF em alta resolução pronto para celular ou impressão',
+      'PDF em alta resolução (celular + impressão)',
       'Bônus: 2 páginas exclusivas para colorir',
     ],
   },
   {
-    id: 'combo-elisarte',
-    productType: 'combo_livro_boneca',
-    formatType: 'combo_especial',
-    badge: 'Exclusivo ElisArte',
-    title: 'Combo Livro + Bonequinha de Pano',
-    priceLabel: 'Sob consulta',
-    deliveryLabel: 'Feito à mão sob encomenda',
+    id: 'pack-colecao',
+    productType: 'livro_pet',
+    formatType: 'digital_pdf',
+    badge: 'Melhor custo-benefício',
+    title: 'Pack Coleção — 3 Histórias Ilustradas',
+    subtitle: 'Três aventuras completas para acompanhar diferentes momentos da infância.',
+    priceLabel: 'R$ 139',
+    deliveryLabel: 'Entrega digital em até 72h',
+    image: '/images/livros/hero-era-uma-vez.jpg',
     highlight: true,
     features: [
-      'Livro personalizado "Melhor Amigo Pet" (Digital + Impresso)',
-      'Boneca ou boneco de pano artesanal igual ao personagem',
-      'Embalagem afetiva pronta para presentear',
-      'Acompanhamento de criação direto pelo WhatsApp',
+      '3 livros personalizados: Melhor Amigo Pet, Jardim Mágico e Hora de Dormir',
+      'Dedicatórias exclusivas em cada volume',
+      'Caderno bônus com 6 páginas para colorir',
+      'Economia especial no pacote completo',
     ],
   },
   {
-    id: 'livro-impresso',
+    id: 'pack-impresso',
     productType: 'livro_pet',
     formatType: 'impresso',
     badge: 'Presente físico',
-    title: 'Livro Personalizado Impresso',
-    priceLabel: 'A partir de R$ 119',
+    title: 'Pack Presente — Livro Impresso + PDF',
+    subtitle: 'Para segurar nas mãos, guardar na estante e virar lembrança de família.',
+    priceLabel: 'R$ 119',
     deliveryLabel: 'Produção + envio sob encomenda',
+    image: '/images/livros/exemplo-pagina-jardim.jpg',
     features: [
-      'Impressão colorida em papel encorpado de alta qualidade',
+      'Livro colorido impresso em papel encorpado',
       'Versão digital em PDF inclusa de brinde',
-      'Dedicatória especial assinada por quem presenteia',
-      'Bônus: 2 páginas para colorir',
+      'Dedicatória assinada por quem presenteia',
+      '2 páginas de colorir impressas no final',
+    ],
+  },
+  {
+    id: 'pack-combo-elisarte',
+    productType: 'combo_livro_boneca',
+    formatType: 'combo_especial',
+    badge: 'Exclusivo ElisArte',
+    title: 'Pack Afeto Completo — Livro + Bonequinha',
+    subtitle: 'O encontro mágico entre a história ilustrada e o artesanato feito à mão.',
+    priceLabel: 'Sob consulta',
+    deliveryLabel: 'Feito à mão sob encomenda',
+    image: '/images/livros/exemplo-combo-carinho.jpg',
+    features: [
+      'Livro personalizado (Impresso + Digital PDF)',
+      'Bonequinha ou bonequinho de pano artesanal da história',
+      'Embalagem afetiva pronta para presentear',
+      'Acompanhamento de criação pelo WhatsApp',
     ],
   },
 ];
